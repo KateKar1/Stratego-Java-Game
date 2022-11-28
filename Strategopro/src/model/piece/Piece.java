@@ -1,9 +1,20 @@
 package model.piece;
 
+/**
+ * The class Piece represents all the pieces in the game and has some useful methods.
+ */
+
 public abstract class Piece {
-    protected int posX,posY;
+
     /**
-     * @return the position of x
+     * protected fields posX and posY represent the coordinates x and y of each piece in the game.
+     */
+    protected int posX,posY;
+
+    /**
+     *<b>accessor</b>:Returns the x coordinate of each piece <br />
+     *<p><b>Postcondition:</b> returns the x </p>
+     * @return posX
      */
 
     public int getx() {
@@ -11,7 +22,9 @@ public abstract class Piece {
     }
 
     /**
-     * @return the position of y
+     *<b>accessor</b>:Returns the y coordinate of each piece <br />
+     *<p><b>Postcondition:</b> returns the y </p>
+     * @return posY
      */
 
     public int gety() {
@@ -19,16 +32,15 @@ public abstract class Piece {
     }
 
     /**
-     *
-     * @param x
-     * @param y
+     *<b>transformer</b>:Sets the position of each piece <br />
+     *<p><b>Postcondition:</b> The position has been set </p>
+     * @param x (x coordinate)
+     * @param y (y coordinate)
      */
 
     public void setPosition(int x, int y){
         posX=x;
         posY=y;
     }
-
-
 
 }

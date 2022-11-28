@@ -1,36 +1,35 @@
 package model.piece;
 
-public abstract class MovablePiece implements Piece{
+/**
+ * The class MovablePiece represents all the Pieces that can be moved in the game.
+ */
+
+public abstract class MovablePiece extends Piece{
+
+    /**
+     * Power represents the power of each piece.
+     */
 
     protected int power;
 
-    protected int x,y;
+    /**
+     * Constructor
+     * <b>Postcondition</b>Creates a new MovablePiece with 'power' power.
+     * @param power
+     */
 
     MovablePiece(int power){
         this.power=power;
     }
 
+    /**
+     *<b>accessor</b>:Returns the power of each piece <br />
+     *<p><b>Postcondition:</b> returns the power </p>
+     * @return power
+     */
+
     public int getPower() {
         return power;
-    }
-
-
-    public int getx(int x){
-        return x;
-    }
-
-
-    public int gety(int y){
-        return y;
-    }
-
-    public void setPosition(int x,int y){
-        this.x = x;
-        this.y = y;
-    }
-    @Override
-    public int getx() {
-        return 0;
     }
 
 }

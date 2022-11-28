@@ -1,6 +1,6 @@
 package model.piece;
 
-public abstract class UnmovablePiece implements Piece {
+public abstract class UnmovablePiece extends Piece {
 
     protected int x,y;
     @Override
