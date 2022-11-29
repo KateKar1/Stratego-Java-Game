@@ -11,7 +11,7 @@ public class LavaBeast extends MovablePiece {
      * <b>Postcondition</b>Creates a new LavaBeast with power 5.
      */
 
-    LavaBeast() {
+    public LavaBeast() {
         super(5);
     }
 }

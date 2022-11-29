@@ -11,7 +11,7 @@ public class BeastRider extends MovablePiece{
      *  <b>Postcondition</b>Creates a new BeastRider with power 7.
      */
 
-    BeastRider(){
+    public BeastRider(){
         super(7);
     }
 }

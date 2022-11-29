@@ -10,7 +10,7 @@ public class Elf extends MovablePiece{
      * Constructor
      * <b>Postcondition</b>Creates a new Elf with power 4.
      */
-    Elf() {
+    public Elf() {
         super(4);
     }
 }

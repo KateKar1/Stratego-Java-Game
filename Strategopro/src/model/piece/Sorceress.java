@@ -11,7 +11,7 @@ public class Sorceress extends MovablePiece{
      * <b>Postcondition</b>Creates a new Sorceress with power 6.
      */
 
-    Sorceress() {
+    public Sorceress() {
         super(6);
     }
 

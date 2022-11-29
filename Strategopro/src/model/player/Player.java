@@ -17,7 +17,7 @@ public class Player {
      * @param team
      */
 
-    Player(String name, Army team){
+    public Player(String name, Army team){
         this.name=name;
         this.team=team;
         hasplayed=false;

@@ -11,7 +11,7 @@ public class Dragon extends MovablePiece {
      *  <b>Postcondition</b>Creates a new Dragon with power 10.
      */
 
-    Dragon() {
+    public Dragon() {
         super(10);
     }
 }

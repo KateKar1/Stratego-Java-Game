@@ -11,7 +11,7 @@ public class Mage extends MovablePiece{
      * <b>Postcondition</b>Creates a new Mage with power 9.
      */
 
-    Mage() {
+    public Mage() {
         super(9);
     }
 }

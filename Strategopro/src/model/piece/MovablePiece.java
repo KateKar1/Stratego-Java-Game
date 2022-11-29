@@ -24,7 +24,7 @@ public abstract class MovablePiece extends Piece{
 
     /**
      *<b>accessor</b>:Returns the power of each piece <br />
-     *<p><b>Postcondition:</b> returns the power </p>
+     *<b>Postcondition:</b> returns the power.
      * @return power
      */
 

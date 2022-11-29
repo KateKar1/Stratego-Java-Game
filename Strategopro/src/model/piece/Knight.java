@@ -10,7 +10,7 @@ public class Knight extends MovablePiece{
      * <b>Postcondition</b>Creates a new Knight with power 8.
      */
 
-    Knight() {
+    public Knight() {
         super(8);
     }
 }

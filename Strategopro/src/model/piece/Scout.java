@@ -11,7 +11,7 @@ public class Scout extends SpecialMovablePiece{
      * <b>Postcondition</b>Creates a new Scout with power 2.
      */
 
-    Scout() {
+    public Scout() {
         super(2);
     }
 

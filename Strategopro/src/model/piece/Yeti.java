@@ -11,7 +11,7 @@ public class Yeti extends MovablePiece{
      * <b>Postcondition</b>Creates a new Yeti with power 5.
      */
 
-    Yeti() {
+    public Yeti() {
         super(5);
     }
 }

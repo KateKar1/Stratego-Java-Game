@@ -16,7 +16,7 @@ public class Flag extends UnmovablePiece {
      *  <b>Postcondition</b>Creates a new Flag.
      */
 
-    Flag(){
+    public Flag(){
         claimed=false;
 
     }

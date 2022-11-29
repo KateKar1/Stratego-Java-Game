@@ -11,7 +11,7 @@ public class Slayer extends SpecialMovablePiece{
      * <b>Postcondition</b>Creates a new Slayer with power 1.
      */
 
-    Slayer() {
+    public Slayer() {
         super(1);
     }
 

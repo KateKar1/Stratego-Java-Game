@@ -20,7 +20,7 @@ public class Army {
      * @param name
      */
 
-    Army(String name){
+    public Army(String name){
         this.name=name;
     }
 
