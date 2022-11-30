@@ -4,7 +4,9 @@ package model.piece;
  * The class LavaBeast represents a Movable Piece, member of the red Army.
  */
 
-public class LavaBeast extends MovablePiece {
+public class LavaBeast extends Beast {
+
+    private static final String color="red";
 
     /**
      * Constructor
@@ -12,6 +14,6 @@ public class LavaBeast extends MovablePiece {
      */
 
     public LavaBeast() {
-        super(5);
+        super(color);
     }
 }

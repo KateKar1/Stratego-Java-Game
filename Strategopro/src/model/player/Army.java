@@ -1,5 +1,6 @@
 package model.player;
 
+import model.piece.*;
 import model.piece.Piece;
 
 import java.util.ArrayList;
@@ -9,6 +10,38 @@ import java.util.ArrayList;
  */
 
 public class Army {
+
+    Piece Br1 = new BeastRider();
+    Piece Br2 = new BeastRider();
+    Piece Br3 = new BeastRider();
+    Piece Dr = new Dragon();
+    Piece Dw1 = new Dwarf();
+    Piece Dw2 = new Dwarf();
+    Piece Dw3 = new Dwarf();
+    Piece Dw4 = new Dwarf();
+    Piece Dw5 = new Dwarf();
+    Piece El1 = new Elf();
+    Piece El2 = new Elf();
+    Piece Fl = new Flag();
+    Piece Kn1 = new Knight();
+    Piece Kn2 = new Knight();
+    Piece Yeti = new Beast("blue");
+    Piece LavaBeast = new Beast("red");
+    Piece Ma = new Mage();
+    Piece So1 = new Sorceress();
+    Piece So2 = new Sorceress();
+    Piece Sc1 = new Scout();
+    Piece Sc2 = new Scout();
+    Piece Sc3 = new Scout();
+    Piece Sc4 = new Scout();
+    Piece Sl = new Slayer();
+    Piece Tr1 = new Trap();
+    Piece Tr2 = new Trap();
+    Piece Tr3 = new Trap();
+    Piece Tr4 = new Trap();
+    Piece Tr5 = new Trap();
+    Piece Tr6 = new Trap();
+
 
     private String name;
     private ArrayList<Piece> ArmyPieces;
@@ -50,7 +83,39 @@ public class Army {
      */
 
     public void setArmy(){
-
+        ArmyPieces.add(Br1);
+        ArmyPieces.add(Br2);
+        ArmyPieces.add(Br3);
+        ArmyPieces.add(Dr);
+        ArmyPieces.add(Dw1);
+        ArmyPieces.add(Dw2);
+        ArmyPieces.add(Dw3);
+        ArmyPieces.add(Dw4);
+        ArmyPieces.add(Dw5);
+        ArmyPieces.add(El1);
+        ArmyPieces.add(El2);
+        ArmyPieces.add(Fl);
+        ArmyPieces.add(Kn1);
+        ArmyPieces.add(Kn2);
+        if(name=="blue"){
+            ArmyPieces.add(Yeti);
+        }else{
+            ArmyPieces.add(LavaBeast);
+        }
+        ArmyPieces.add(Ma);
+        ArmyPieces.add(So1);
+        ArmyPieces.add(So2);
+        ArmyPieces.add(Sc1);
+        ArmyPieces.add(Sc2);
+        ArmyPieces.add(Sc3);
+        ArmyPieces.add(Sc4);
+        ArmyPieces.add(Sl);
+        ArmyPieces.add(Tr1);
+        ArmyPieces.add(Tr2);
+        ArmyPieces.add(Tr3);
+        ArmyPieces.add(Tr4);
+        ArmyPieces.add(Tr5);
+        ArmyPieces.add(Tr6);
     }
 
     /**
@@ -69,7 +134,27 @@ public class Army {
      */
 
     public void setDecreasedArmyPieces(){
-
+        DecreasedArmyPieces.add(Dr);
+        DecreasedArmyPieces.add(Ma);
+        DecreasedArmyPieces.add(Kn1);
+        DecreasedArmyPieces.add(Br1);
+        DecreasedArmyPieces.add(So1);
+        DecreasedArmyPieces.add(Dr);
+        if(name=="blue"){
+            ArmyPieces.add(Yeti);
+        }else{
+            ArmyPieces.add(LavaBeast);
+        }
+        DecreasedArmyPieces.add(El1);
+        DecreasedArmyPieces.add(Dw1);
+        DecreasedArmyPieces.add(Dw2);
+        DecreasedArmyPieces.add(Sc1);
+        DecreasedArmyPieces.add(Sc2);
+        DecreasedArmyPieces.add(Sl);
+        DecreasedArmyPieces.add(Tr1);
+        DecreasedArmyPieces.add(Tr2);
+        DecreasedArmyPieces.add(Tr3);
+        DecreasedArmyPieces.add(Fl);
     }
 
     /**

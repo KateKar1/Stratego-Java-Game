@@ -4,7 +4,9 @@ package model.piece;
  * The class Yeti represents a Movable Piece, member of the blue Army.
  */
 
-public class Yeti extends MovablePiece{
+public class Yeti extends Beast{
+
+    private static final String color="blue";
 
     /**
      * Constructor
@@ -12,6 +14,6 @@ public class Yeti extends MovablePiece{
      */
 
     public Yeti() {
-        super(5);
+        super(color);
     }
 }

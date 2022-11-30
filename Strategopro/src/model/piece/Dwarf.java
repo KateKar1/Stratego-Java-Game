@@ -11,7 +11,7 @@ public class Dwarf extends SpecialMovablePiece{
      * <b>Postcondition</b>Creates a new Dwarf with power 3.
      */
 
-    Dwarf(){
+    public Dwarf(){
         super(3);
     }
 
