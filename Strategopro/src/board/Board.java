@@ -36,10 +36,4 @@ public class Board {
      */
     public void InBoard(Army R,Army B){}
 
-
-
-
-
-
-
 }

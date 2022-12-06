@@ -26,15 +26,15 @@ public class Controller {
      */
 
     public Controller(){
-        GAMEBOARD=new Board();
-        A1=new Army("Blue");
-        A2=new Army("Red");
-        P1=new Player("p1",A1);
-        P2=new Player("p2",A2);
+
+        A1=new Army("Red");
+        A2=new Army("Blue");
         A1.setArmy();
         A2.setArmy();
+        P1=new Player("p1",A1);
+        P2=new Player("p2",A2);
         t1=new Turn();
-
+        GAMEBOARD=new Board(A1,A2);
 
     }
 
@@ -44,13 +44,14 @@ public class Controller {
      */
 
     public Controller(int mode){
-        GAMEBOARD=new Board();
-        A1=new Army("Blue");
-        A2=new Army("Red");
-        P1=new Player("p1",A1);
-        P2=new Player("p2",A2);
+
+        A1=new Army("Red");
+        A2=new Army("Blue");
         A1.setDecreasedArmyPieces();
         A2.setDecreasedArmyPieces();
+        P1=new Player("p1",A1);
+        P2=new Player("p2",A2);
+        GAMEBOARD=new Board(A1,A2);
         t1=new Turn();
         setround(1);
     }
@@ -84,7 +85,7 @@ public class Controller {
         return PlayerID;
     }
 
-//    Board B1 = new Board(A1);
+
 
 
 
