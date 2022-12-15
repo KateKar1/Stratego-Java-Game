@@ -1,6 +1,5 @@
 package model.turn;
 
-import model.player.Army;
 import model.player.Player;
 
 /**
@@ -15,15 +14,13 @@ public class Turn {
 
     private Player PlayerID;
 
-    private Army A = new Army("Red");
-
     /**
      * Constructor
      * <b>Postcondition:</b> A new turn is created.
      */
 
     public Turn(){
-        PlayerID=new Player("p1",A);
+
     }
 
     /**

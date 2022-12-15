@@ -1,8 +1,8 @@
 package controller;
 
-import board.Board;
+import model.board.Board;
 import model.player.Player;
-import model.player.Army;
+import model.army.Army;
 import model.turn.Turn;
 
 /**
@@ -15,10 +15,8 @@ public class Controller {
 
     private int round;
     private Player P1,P2;
-    private Army A1,A2;
     private Board GAMEBOARD;
-    private Turn t1;
-    private Turn nextplayer = new Turn();
+    private Turn turn;
 
     /**
      * Constructor
@@ -27,14 +25,10 @@ public class Controller {
 
     public Controller(){
 
-        A1=new Army("Red");
-        A2=new Army("Blue");
-        A1.setArmy();
-        A2.setArmy();
-        P1=new Player("p1",A1);
-        P2=new Player("p2",A2);
-        t1=new Turn();
-        GAMEBOARD=new Board(A1,A2);
+        P1=new Player("p1",P1.getArmy());
+        P2=new Player("p2",P2.getArmy());
+        turn=new Turn();
+        GAMEBOARD=new Board(P1.getArmy(),P2.getArmy());
 
     }
 
@@ -45,19 +39,15 @@ public class Controller {
 
     public Controller(int mode){
 
-        A1=new Army("Red");
-        A2=new Army("Blue");
-        A1.setDecreasedArmyPieces();
-        A2.setDecreasedArmyPieces();
-        P1=new Player("p1",A1);
-        P2=new Player("p2",A2);
-        GAMEBOARD=new Board(A1,A2);
-        t1=new Turn();
+        P1=new Player("p1",P1.getArmy());
+        P2=new Player("p2",P2.getArmy());
+        GAMEBOARD=new Board(P1.getArmy(),P2.getArmy());
+        turn=new Turn();
         setround(1);
     }
 
     /**
-     * <b>transformer</b>: It sets the round of the number<br />
+     * <b>transformer</b>: It sets the number of the round<br />
      * <b>Postcondition</b>The number of the round has been set.
      * @param round
      */
@@ -85,24 +75,59 @@ public class Controller {
         return PlayerID;
     }
 
+    /**
+     * <b>transformer</b>:It ends the game <br />
+     * <p><b>Postcondition:</b> the game has ended
+     */
 
+    public void EndGame(){
 
+    }
 
+    /**
+     * <b>transformer</b>:It begins the game <br />
+     * <p><b>Postcondition:</b> the game has begun
+     */
+    public void StartGame(){
 
+    }
 
+    /**
+     * <b>accessor</b>: Returns player 1 <br />
+     * <p><b>Postcondition:</b> the player has been returned
+     * @return player 1
+     */
 
+    public Player getPLayer1(){
+        return P1;
+    }
 
+    /**
+     * <b>accessor</b>: Returns player 2 <br />
+     * <p><b>Postcondition:</b> the player has been returned
+     * @return player 2
+     */
 
+    public Player getPlayer2(){
+        return P2;
+    }
 
+    /**
+     * <b>accessor</b>: Returns the gameboard<br />
+     * <p><b>Postcondition:</b> the gameboard has been returned
+     * @return gameboard
+     */
+    public Board getBoard(){
+        return GAMEBOARD;
+    }
 
+    /**
+     * <b>accessor</b>: Returns the turn<br />
+     * <p><b>Postcondition:</b> the turn has been returned
+     * @return turn
+     */
 
-
-
-
-
-
-
-
-
-
+    public Turn getTurn() {
+        return turn;
+    }
 }

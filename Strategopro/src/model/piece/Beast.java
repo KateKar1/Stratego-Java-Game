@@ -9,4 +9,5 @@ public class Beast extends MovablePiece{
     public Beast(String color) {
         super(5);
     }
+
 }

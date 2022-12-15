@@ -1,11 +1,10 @@
-package board;
+package model.board;
 
 /**
  * This class creates the Board.
  */
 
-import model.piece.Piece;
-import model.player.Army;
+import model.army.Army;
 
 public class Board {
 

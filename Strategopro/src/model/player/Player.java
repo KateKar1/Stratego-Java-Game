@@ -1,27 +1,65 @@
 package model.player;
 
+import model.army.Army;
+import model.capturedpieces.CapturedPieces;
+
 /**
  * This class creates a new player
  */
 
 public class Player {
-    private String name;
-    private Army army;
 
+    /**
+     * The player's name.
+     */
+    private String name;
+    /**
+     * The player's army.
+     */
+    private Army army;
+    /**
+     * The player's captured pieces.
+     */
+    private CapturedPieces mycapturedpieces;
+    /**
+     * The number of attacks.
+     */
+    private int numofattacks;
+    /**
+     * The number of successful attacks.
+     */
+    private int successattacks;
+    /**
+     * The number of rescues made by the player.
+     */
+    private int numofrescues;
+    /**
+     * Indicates if the player has played or not.
+     */
     private boolean hasplayed;
+    /**
+     * The total number of captures.
+     */
+    private int numofcaptures;
 
     /**
      * Constructor
-     * <b>Postcondition</b>Creates a new Player with 'name' name and 'team' team.
-     * @param name
-     * @param army
+     * <b>Postcondition</b>Creates a new Player with 'name' name and 'army' army.
+     * Also, the value of the variable hasplayed is set to false and mycapturedpieces has been
+     * initialized.
+     * @param name ( player's name )
+     * @param army ( player's army )
      */
 
     public Player(String name, Army army){
         this.name=name;
         this.army=army;
         hasplayed=false;
-
+        mycapturedpieces = new CapturedPieces();
+        numofattacks=0;
+        successattacks=0;
+        numofrescues=0;
+        numofcaptures=0;
     }
 
     /**
@@ -75,11 +113,107 @@ public class Player {
 
     /**
      * <b>accessor</b>: Return the army <br />
-     * <p><b>Postcondition:</b> the army has been returned new army</p>
+     * <p><b>Postcondition:</b> the army has been returned </p>
      * @return the army
      */
 
     public Army getArmy(){
         return army;
     }
+
+    /**
+     * <b>observer</b>: Returns true if the player can make a move <br />
+     * @return true if the player can make a move false otherwise.
+     */
+
+    public boolean isMovable(){
+        return true;
+    }
+
+    /**
+     * <b>observer</b>: Indicates if the player has lost all his pieces <br />
+     * <p><b>Postcondition:</b> the player has lost/p>
+     * @return true if the player has lost, false otherwise.
+     */
+
+    public boolean HasLost(){
+        return true;
+    }
+
+    /**
+     * <b>accessor</b>: Return the captured pieces <br />
+     * <p><b>Postcondition:</b> the captured pieces have been returned</p>
+     * @return mycapturedpieces
+     */
+
+    public CapturedPieces getMycapturedpieces(){
+        return mycapturedpieces;
+    }
+
+    /**
+     * <b>accessor</b>: Return the attack success rate <br />
+     * <p><b>Postcondition:</b> the attack success rate has been returned</p>
+     * @return the attack success rate.
+     */
+
+    public int GetAttackSuccessRate(){
+        return successattacks/numofattacks;
+    }
+
+    /**
+     * <b>accessor</b>: Return the number of rescues <br />
+     * <p><b>Postcondition:</b> the number of rescues has been returned</p>
+     * @return the number of rescues.
+     */
+
+    public int GetRescues(){
+        return numofrescues;
+    }
+
+    /**
+     * <b>accessor</b>: Return the number of captures <br />
+     * <p><b>Postcondition:</b> the number of captures has been returned</p>
+     * @return the number of captures.
+     */
+
+    public int GetCaptures(){
+        return numofcaptures;
+    }
+
+    /**
+     * <b>transformer</b>: Increase the number of attacks <br />
+     * <p><b>Postcondition:</b> numofattacks has been increased</p>
+     */
+
+    public void IncreaseNumOfAttacks(){
+        numofattacks++;
+    }
+
+    /**
+     * <b>transformer</b>: Increase the number of successful attacks <br />
+     * <p><b>Postcondition:</b> successattacks has been increased</p>
+     */
+
+    public void IncreaseNumOfSuccessfulAtt(){
+        successattacks++;
+    }
+
+    /**
+     * <b>transformer</b>: Increase the number of captures <br />
+     * <p><b>Postcondition:</b> numofcaptures has been increased</p>
+     */
+
+    public void IncreaseNumOfCaptures(){
+        numofcaptures++;
+    }
+
+    /**
+     * <b>transformer</b>: Increase the number of rescues <br />
+     * <p><b>Postcondition:</b> numofrescues has been increased</p>
+     */
+
+    public void IncreaseNumOfRescues(){
+        numofrescues++;
+    }
+
 }

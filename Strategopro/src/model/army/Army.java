@@ -1,4 +1,4 @@
-package model.player;
+package model.army;
 
 import model.piece.*;
 import model.piece.Piece;
@@ -11,36 +11,38 @@ import java.util.ArrayList;
 
 public class Army {
 
-    Piece Br1 = new BeastRider();
-    Piece Br2 = new BeastRider();
-    Piece Br3 = new BeastRider();
-    Piece Dr = new Dragon();
-    Piece Dw1 = new Dwarf();
-    Piece Dw2 = new Dwarf();
-    Piece Dw3 = new Dwarf();
-    Piece Dw4 = new Dwarf();
-    Piece Dw5 = new Dwarf();
-    Piece El1 = new Elf();
-    Piece El2 = new Elf();
-    Piece Fl = new Flag();
-    Piece Kn1 = new Knight();
-    Piece Kn2 = new Knight();
-    Piece Yeti = new Beast("blue");
-    Piece LavaBeast = new Beast("red");
-    Piece Ma = new Mage();
-    Piece So1 = new Sorceress();
-    Piece So2 = new Sorceress();
-    Piece Sc1 = new Scout();
-    Piece Sc2 = new Scout();
-    Piece Sc3 = new Scout();
-    Piece Sc4 = new Scout();
-    Piece Sl = new Slayer();
-    Piece Tr1 = new Trap();
-    Piece Tr2 = new Trap();
-    Piece Tr3 = new Trap();
-    Piece Tr4 = new Trap();
-    Piece Tr5 = new Trap();
-    Piece Tr6 = new Trap();
+    private Piece Br1 = new BeastRider();
+    private Piece Br2 = new BeastRider();
+    private Piece Br3 = new BeastRider();
+    private Piece Dr = new Dragon();
+    private Piece Dw1 = new Dwarf();
+    private Piece Dw2 = new Dwarf();
+    private Piece Dw3 = new Dwarf();
+    private Piece Dw4 = new Dwarf();
+    private Piece Dw5 = new Dwarf();
+    private Piece El1 = new Elf();
+    private Piece El2 = new Elf();
+    private Piece Fl = new Flag();
+    private Piece Kn1 = new Knight();
+    private Piece Kn2 = new Knight();
+    private Piece Yeti1 = new Yeti();
+    private Piece Yeti2 = new Yeti();
+    private Piece LavaBeast1 = new LavaBeast();
+    private Piece LavaBeast2 = new LavaBeast();
+    private Piece Ma = new Mage();
+    private Piece So1 = new Sorceress();
+    private Piece So2 = new Sorceress();
+    private Piece Sc1 = new Scout();
+    private Piece Sc2 = new Scout();
+    private Piece Sc3 = new Scout();
+    private Piece Sc4 = new Scout();
+    private Piece Sl = new Slayer();
+    private Piece Tr1 = new Trap();
+    private Piece Tr2 = new Trap();
+    private Piece Tr3 = new Trap();
+    private Piece Tr4 = new Trap();
+    private Piece Tr5 = new Trap();
+    private Piece Tr6 = new Trap();
 
 
     private String name;
@@ -54,7 +56,7 @@ public class Army {
      */
 
     public Army(String name){
-        this.name=name;
+        setName(name);
     }
 
     /**
@@ -83,6 +85,7 @@ public class Army {
      */
 
     public void setArmy(){
+        ArmyPieces = new ArrayList<Piece>();
         ArmyPieces.add(Br1);
         ArmyPieces.add(Br2);
         ArmyPieces.add(Br3);
@@ -97,10 +100,12 @@ public class Army {
         ArmyPieces.add(Fl);
         ArmyPieces.add(Kn1);
         ArmyPieces.add(Kn2);
-        if(name=="blue"){
-            ArmyPieces.add(Yeti);
+        if(name=="Blue"){
+            ArmyPieces.add(Yeti1);
+            ArmyPieces.add(Yeti2);
         }else{
-            ArmyPieces.add(LavaBeast);
+            ArmyPieces.add(LavaBeast1);
+            ArmyPieces.add(LavaBeast2);
         }
         ArmyPieces.add(Ma);
         ArmyPieces.add(So1);
@@ -141,9 +146,9 @@ public class Army {
         DecreasedArmyPieces.add(So1);
         DecreasedArmyPieces.add(Dr);
         if(name=="blue"){
-            ArmyPieces.add(Yeti);
+            ArmyPieces.add(Yeti1);
         }else{
-            ArmyPieces.add(LavaBeast);
+            ArmyPieces.add(LavaBeast1);
         }
         DecreasedArmyPieces.add(El1);
         DecreasedArmyPieces.add(Dw1);

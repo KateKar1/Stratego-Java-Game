@@ -1,15 +1,38 @@
 package model.piece;
 
+import javax.swing.*;
+import java.awt.*;
+
 /**
  * The class Piece represents all the pieces in the game and has some useful methods.
  */
 
 public abstract class Piece {
 
+    private String color;
+
+    /**
+     * protected field image represents the image of each piece in the game.
+     */
+
+    protected ImageIcon image;
+
     /**
      * protected fields posX and posY represent the coordinates x and y of each piece in the game.
      */
     protected int posX,posY;
+
+    /**
+     * protected field colour represents the colour of each piece in the game.
+     */
+
+    protected String colour;
+
+    /**
+     * protected field name represents the name of each piece in the game.
+     */
+
+    protected String name;
 
     /**
      *<b>accessor</b>:Returns the x coordinate of each piece <br />
@@ -41,6 +64,24 @@ public abstract class Piece {
     public void setPosition(int x, int y){
         posX=x;
         posY=y;
+    }
+
+    /**
+     *<b>accessor</b>:Returns the name of each piece <br />
+     *<p><b>Postcondition:</b> returns the name </p>
+     * @return name
+     */
+
+    public String getname(){
+        return name;
+    }
+
+    public void SetImage(String color){
+        this.color=color;
+    }
+
+    public ImageIcon GetImage(){
+        return image;
     }
 
 }
