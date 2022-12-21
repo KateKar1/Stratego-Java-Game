@@ -25,10 +25,10 @@ public class Controller {
 
     public Controller(){
 
-        P1=new Player("p1",P1.getArmy());
-        P2=new Player("p2",P2.getArmy());
+        P1=new Player("Red");
+        P2=new Player("Blue");
         turn=new Turn();
-        GAMEBOARD=new Board(P1.getArmy(),P2.getArmy());
+        GAMEBOARD=new Board(P1,P2);
 
     }
 
@@ -39,9 +39,9 @@ public class Controller {
 
     public Controller(int mode){
 
-        P1=new Player("p1",P1.getArmy());
-        P2=new Player("p2",P2.getArmy());
-        GAMEBOARD=new Board(P1.getArmy(),P2.getArmy());
+        P1=new Player("p1");
+        P2=new Player("p2");
+        GAMEBOARD=new Board(P1,P2);
         turn=new Turn();
         setround(1);
     }
@@ -72,6 +72,7 @@ public class Controller {
      */
 
     public Player ChangeTurn(Player PlayerID){
+
         return PlayerID;
     }
 
@@ -98,7 +99,7 @@ public class Controller {
      * @return player 1
      */
 
-    public Player getPLayer1(){
+    public Player getPlayer1(){
         return P1;
     }
 

@@ -32,4 +32,7 @@ public class BeastRider extends MovablePiece{
     public ImageIcon GetImage() {
         return this.image;
     }
+
+
+
 }

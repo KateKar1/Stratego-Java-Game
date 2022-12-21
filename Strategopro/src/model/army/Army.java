@@ -129,7 +129,7 @@ public class Army {
      * @return the ArrayList ArmyPieces.
      */
 
-    public ArrayList<Piece> getArmy(){
+    public ArrayList<Piece> getPArmy(){
         return ArmyPieces;
     }
 

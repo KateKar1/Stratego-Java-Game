@@ -1,6 +1,6 @@
 package model.piece;
 
-public abstract class UnmovablePiece extends Piece {
+public class UnmovablePiece extends Piece {
 
     /**
      * Constructor

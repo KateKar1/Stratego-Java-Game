@@ -4,14 +4,13 @@ package model.piece;
  * The class MovablePiece represents all the Pieces that can be moved in the game.
  */
 
-public abstract class MovablePiece extends Piece{
+public class MovablePiece extends Piece{
 
     /**
      * Power represents the power of each piece.
      */
 
     protected int power;
-    protected int PosMoves[][];
 
     /**
      * HasBeenRevived is true if a piece has been revived or false otherwise.
@@ -25,9 +24,8 @@ public abstract class MovablePiece extends Piece{
      * @param power
      */
 
-    MovablePiece(int power){
+    public MovablePiece(int power){
         this.power=power;
-        PosMoves=new int[2][4];
     }
 
     /**
@@ -40,17 +38,6 @@ public abstract class MovablePiece extends Piece{
         return power;
     }
 
-    /**
-     * <b>accessor</b>:Returns the possible moves of each piece <br />
-     * <b>Postcondition:</b> returns the possible moves.
-     * @param x coordinate
-     * @param y coordinate
-     * @return an array with the coordinates x and y of the possible moves.
-     */
-
-    public int[][] PossibleMoves(int x,int y) {
-        return PosMoves;
-    }
 
     /**
      * <b>observer</b>:Returns if the piece that attacks the opponent has won. <br />

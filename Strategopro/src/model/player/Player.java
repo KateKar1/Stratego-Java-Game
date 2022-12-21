@@ -48,12 +48,13 @@ public class Player {
      * Also, the value of the variable hasplayed is set to false and mycapturedpieces has been
      * initialized.
      * @param name ( player's name )
-     * @param army ( player's army )
+     *
      */
 
-    public Player(String name, Army army){
+    public Player(String name){
         this.name=name;
-        this.army=army;
+        army = new Army(name);
+        army.setArmy();
         hasplayed=false;
         mycapturedpieces = new CapturedPieces();
         numofattacks=0;
