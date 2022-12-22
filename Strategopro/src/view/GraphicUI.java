@@ -147,18 +147,20 @@ public class GraphicUI extends JFrame implements ActionListener {
             posY1 = Integer.parseInt(String.valueOf(button1.getName().charAt(1)));
             System.out.println("Y button1 "+posY2);
             System.out.println("Selected:" +contr.getBoard().getBoard()[posX1][posY1].getname());
-            if(!et.ForbittenTiles(contr.getBoard().PossibleMoves(posX1,posY1)[0][0],contr.getBoard().PossibleMoves(posX1,posY1)[0][1])){
-                buttons[contr.getBoard().PossibleMoves(posX1,posY1)[0][0]][contr.getBoard().PossibleMoves(posX1,posY1)[0][1]].setBorder(BorderFactory.createLineBorder(Color.blue,5));
-            }
-            if(!et.ForbittenTiles(contr.getBoard().PossibleMoves(posX1,posY1)[1][0],contr.getBoard().PossibleMoves(posX1,posY1)[1][1])) {
-                buttons[contr.getBoard().PossibleMoves(posX1, posY1)[1][0]][contr.getBoard().PossibleMoves(posX1, posY1)[1][1]].setBorder(BorderFactory.createLineBorder(Color.blue, 5));
-            }
-            if(!et.ForbittenTiles(contr.getBoard().PossibleMoves(posX1,posY1)[2][0],contr.getBoard().PossibleMoves(posX1,posY1)[2][1])) {
-                buttons[contr.getBoard().PossibleMoves(posX1, posY1)[2][0]][contr.getBoard().PossibleMoves(posX1, posY1)[2][1]].setBorder(BorderFactory.createLineBorder(Color.blue, 5));
-            }
-            if(!et.ForbittenTiles(contr.getBoard().PossibleMoves(posX1,posY1)[3][0],contr.getBoard().PossibleMoves(posX1,posY1)[3][1])) {
-                buttons[contr.getBoard().PossibleMoves(posX1, posY1)[3][0]][contr.getBoard().PossibleMoves(posX1, posY1)[3][1]].setBorder(BorderFactory.createLineBorder(Color.blue, 5));
-            }
+//            if(contr.getBoard().OutOfBounds(posX1,posX2)!="UP"||contr.getBoard().OutOfBounds(posX1,posX2)!="TOPLCORNER"||contr.getBoard().OutOfBounds(posX1,posX2)!="TOPRCORNER"||contr.getBoard().OutOfBounds(posX1,posX2)!="DOWN"||contr.getBoard().OutOfBounds(posX1,posX2)!="DOWNLCORNER"||contr.getBoard().OutOfBounds(posX1,posX2)!="DOWNRCORNER" ) {
+                if (!et.ForbittenTiles(contr.getBoard().PossibleMoves(posX1, posY1)[0][0], contr.getBoard().PossibleMoves(posX1, posY1)[0][1])) {
+                    buttons[contr.getBoard().PossibleMoves(posX1, posY1)[0][0]][contr.getBoard().PossibleMoves(posX1, posY1)[0][1]].setBorder(BorderFactory.createLineBorder(Color.blue, 5));
+                }
+                if (!et.ForbittenTiles(contr.getBoard().PossibleMoves(posX1, posY1)[1][0], contr.getBoard().PossibleMoves(posX1, posY1)[1][1])) {
+                    buttons[contr.getBoard().PossibleMoves(posX1, posY1)[1][0]][contr.getBoard().PossibleMoves(posX1, posY1)[1][1]].setBorder(BorderFactory.createLineBorder(Color.blue, 5));
+                }
+                if (!et.ForbittenTiles(contr.getBoard().PossibleMoves(posX1, posY1)[2][0], contr.getBoard().PossibleMoves(posX1, posY1)[2][1])) {
+                    buttons[contr.getBoard().PossibleMoves(posX1, posY1)[2][0]][contr.getBoard().PossibleMoves(posX1, posY1)[2][1]].setBorder(BorderFactory.createLineBorder(Color.blue, 5));
+                }
+                if (!et.ForbittenTiles(contr.getBoard().PossibleMoves(posX1, posY1)[3][0], contr.getBoard().PossibleMoves(posX1, posY1)[3][1])) {
+                    buttons[contr.getBoard().PossibleMoves(posX1, posY1)[3][0]][contr.getBoard().PossibleMoves(posX1, posY1)[3][1]].setBorder(BorderFactory.createLineBorder(Color.blue, 5));
+                }
+//            }
         } else {
             JButton button2 = (JButton) e.getSource();
             posX2 = Integer.parseInt(String.valueOf(button2.getName().charAt(0)));

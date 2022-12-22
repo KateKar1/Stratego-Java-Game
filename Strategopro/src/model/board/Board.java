@@ -72,31 +72,46 @@ public class Board {
      * @return true
      */
 
+    private void setPosMoves(int x,int y){
+        PosMoves[0][0]=x-1;
+        PosMoves[0][1]=y;
+        PosMoves[1][0]=x;
+        PosMoves[1][1]=y+1;
+        PosMoves[2][0]=x+1;
+        PosMoves[2][1]=y;
+        PosMoves[3][0]=x;
+        PosMoves[3][1]=y-1;
+    }
+
+    private int[][] getPosMoves(){
+        return PosMoves;
+    }
+
 
     public String OutOfBounds(int x,int y){
-        for(int i=1; i<8; i++){
+        for(int i=1; i<9; i++){
             if(x==0){
                 if(y==i){
                     return "UP";
                 }
             }
         }
-        for(int i=1; i<8; i++){
-            if(x==8){
+        for(int i=1; i<9; i++){
+            if(x==7){
                 if(y==i){
                     return "DOWN";
                 }
             }
         }
-        for(int i=1; i<8; i++){
+        for(int i=1; i<7; i++){
             if(y==0){
                 if(x==i){
                     return "LEFT";
                 }
             }
         }
-        for(int i=1; i<8; i++){
-            if(y==8){
+        for(int i=1; i<7; i++){
+            if(y==9){
                 if(x==i){
                     return "RIGHT";
                 }
@@ -105,13 +120,13 @@ public class Board {
         if(x==0 && y==0){
             return "TOPLCORNER";
         }
-        if(x==0 && y==8){
+        if(x==0 && y==9){
             return "TOPRCORNER";
         }
-        if(x==8 && y==0){
+        if(x==7 && y==0){
             return "DOWNLCORNER";
         }
-        if(x==8 && y==8){
+        if(x==7 && y==9){
             return "DOWNRCORNER";
         }
         return "NOT";
@@ -126,107 +141,69 @@ public class Board {
      */
 
     public int[][] PossibleMoves(int x,int y) {
-        switch (OutOfBounds(x,y)){
-            case "UP":
-                PosMoves[0][0]= Integer.parseInt(null);
-                PosMoves[0][1]= Integer.parseInt(null);
-                PosMoves[1][0]=x;
-                PosMoves[1][1]=y+1;
-                PosMoves[2][0]=x+1;
-                PosMoves[2][1]=y;
-                PosMoves[3][0]=x;
-                PosMoves[3][1]=y-1;
-                break;
-
-            case "DOWN":
-                PosMoves[0][0]=x-1;
-                PosMoves[0][1]=y;
-                PosMoves[1][0]=x;
-                PosMoves[1][1]=y+1;
-                PosMoves[2][0]= Integer.parseInt(null);
-                PosMoves[2][1]= Integer.parseInt(null);
-                PosMoves[3][0]=x;
-                PosMoves[3][1]=y-1;
-                break;
-
-            case "LEFT":
-                PosMoves[0][0]=x-1;
-                PosMoves[0][1]=y;
-                PosMoves[1][0]=x;
-                PosMoves[1][1]=y+1;
-                PosMoves[2][0]=x+1;
-                PosMoves[2][1]=y;
-                PosMoves[3][0]= Integer.parseInt(null);
-                PosMoves[3][1]= Integer.parseInt(null);
-                break;
-
-            case "RIGHT":
-                PosMoves[0][0]=x-1;
-                PosMoves[0][1]=y;
-                PosMoves[1][0]= Integer.parseInt(null);
-                PosMoves[1][1]= Integer.parseInt(null);
-                PosMoves[2][0]=x+1;
-                PosMoves[2][1]=y;
-                PosMoves[3][0]=x;
-                PosMoves[3][1]=y-1;
-                break;
-
-            case "TOPLCORNER":
-                PosMoves[0][0]= Integer.parseInt(null);
-                PosMoves[0][1]= Integer.parseInt(null);
-                PosMoves[1][0]=x;
-                PosMoves[1][1]=y+1;
-                PosMoves[2][0]=x+1;
-                PosMoves[2][1]=y;
-                PosMoves[3][0]= Integer.parseInt(null);
-                PosMoves[3][1]= Integer.parseInt(null);
-                break;
-
-            case "TOPRCORNER":
-                PosMoves[0][0]= Integer.parseInt(null);
-                PosMoves[0][1]= Integer.parseInt(null);
-                PosMoves[1][0]= Integer.parseInt(null);
-                PosMoves[1][1]= Integer.parseInt(null);
-                PosMoves[2][0]=x+1;
-                PosMoves[2][1]=y;
-                PosMoves[3][0]=x;
-                PosMoves[3][1]=y-1;
-                break;
-
-            case "DOWNLCORNER":
-                PosMoves[0][0]=x-1;
-                PosMoves[0][1]=y;
-                PosMoves[1][0]=x;
-                PosMoves[1][1]=y+1;
-                PosMoves[2][0]= Integer.parseInt(null);
-                PosMoves[2][1]= Integer.parseInt(null);
-                PosMoves[3][0]= Integer.parseInt(null);
-                PosMoves[3][1]= Integer.parseInt(null);
-                break;
-
-            case "DOWNRCORNER":
-                PosMoves[0][0]=x-1;
-                PosMoves[0][1]=y;
-                PosMoves[1][0]= Integer.parseInt(null);
-                PosMoves[1][1]= Integer.parseInt(null);
-                PosMoves[2][0]= Integer.parseInt(null);
-                PosMoves[2][1]= Integer.parseInt(null);
-                PosMoves[3][0]=x;
-                PosMoves[3][1]=y-1;
-                break;
-
-            case "NOT":
-                PosMoves[0][0]=x-1;
-                PosMoves[0][1]=y;
-                PosMoves[1][0]=x;
-                PosMoves[1][1]=y+1;
-                PosMoves[2][0]=x+1;
-                PosMoves[2][1]=y;
-                PosMoves[3][0]=x;
-                PosMoves[3][1]=y-1;
-
+        int[][] PosMovesUD = new int[3][2];
+        int[][] PosMovesC = new int[2][2];
+        setPosMoves(x,y);
+        if(OutOfBounds(x,y)=="UP") {
+            PosMovesUD[0][0] = PosMoves[1][0];
+            PosMovesUD[0][1] = PosMoves[1][1];
+            PosMovesUD[1][0] = PosMoves[2][0];
+            PosMovesUD[1][1] = PosMoves[2][1];
+            PosMovesUD[2][0] = PosMoves[3][0];
+            PosMovesUD[2][1] = PosMoves[3][1];
+            return PosMovesUD;
+        }else if (OutOfBounds(x,y)=="DOWN") {
+            PosMovesUD[0][0]=PosMoves[0][0];
+            PosMovesUD[0][1]=PosMoves[0][1];
+            PosMovesUD[1][0]=PosMoves[1][0];
+            PosMovesUD[1][1]=PosMoves[1][1];
+            PosMovesUD[2][0]=PosMoves[3][0];
+            PosMovesUD[2][1]=PosMoves[3][1];
+            return PosMovesUD;
+        }else if (OutOfBounds(x,y)=="LEFT") {
+            PosMovesUD[0][0]=PosMoves[0][0];
+            PosMovesUD[0][1]=PosMoves[0][1];
+            PosMovesUD[1][0]=PosMoves[1][0];
+            PosMovesUD[1][1]=PosMoves[1][1];
+            PosMovesUD[2][0]=PosMoves[2][0];
+            PosMovesUD[2][2]=PosMoves[2][1];
+            return PosMovesUD;
+        }else if (OutOfBounds(x,y)=="RIGHT") {
+            PosMovesUD[0][0]=PosMoves[0][0];
+            PosMovesUD[0][1]=PosMoves[0][1];
+            PosMovesUD[1][0]=PosMoves[2][0];
+            PosMovesUD[1][1]=PosMoves[2][1];
+            PosMovesUD[2][0]=PosMoves[3][0];
+            PosMovesUD[2][1]=PosMoves[3][1];
+            return PosMovesUD;
+        }else if (OutOfBounds(x,y)=="TOPLCORNER") {
+            PosMovesC[0][0]=PosMoves[1][0];
+            PosMovesC[0][1]=PosMoves[1][1];
+            PosMovesC[1][0]=PosMoves[2][0];
+            PosMovesC[1][1]=PosMoves[2][1];
+            return PosMovesC;
+        }else if (OutOfBounds(x,y)=="TOPRCORNER") {
+            PosMovesC[0][0]=PosMoves[2][0];
+            PosMovesC[0][1]=PosMoves[2][1];
+            PosMovesC[1][0]=PosMoves[3][0];
+            PosMovesC[1][1]=PosMoves[3][1];
+            return PosMovesC;
+        }else if (OutOfBounds(x,y)=="DOWNLCORNER") {
+            PosMovesC[0][0]=PosMoves[0][0];
+            PosMovesC[0][1]=PosMoves[0][1];
+            PosMovesC[1][0]=PosMoves[1][0];
+            PosMovesC[1][1]=PosMoves[1][1];
+            return PosMovesC;
+        }else if (OutOfBounds(x,y)=="DOWNRCORNER") {
+            PosMovesC[0][0]=PosMoves[0][0];
+            PosMovesC[0][1]=PosMoves[0][1];
+            PosMovesC[1][0]=PosMoves[3][0];
+            PosMovesC[1][1]=PosMoves[3][1];
+            return PosMovesC;
+        }else if (OutOfBounds(x,y)=="NOT"){
+                return getPosMoves();
         }
-        return PosMoves;
+        return null;
     }
 
 }
