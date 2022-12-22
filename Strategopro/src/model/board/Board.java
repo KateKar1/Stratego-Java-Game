@@ -35,7 +35,7 @@ public class Board {
         for(int i=0; i<3; i++) {
             for (int j = 0; j < 10; j++) {
                 B[i][j] = p1.getArmy().getPArmy().get(counter);
-                System.out.println("Piece:"+B[i][j].getname());
+                //System.out.println("Piece:"+B[i][j].getname());
                 counter++;
             }
         }
@@ -166,7 +166,7 @@ public class Board {
             PosMovesUD[1][0]=PosMoves[1][0];
             PosMovesUD[1][1]=PosMoves[1][1];
             PosMovesUD[2][0]=PosMoves[2][0];
-            PosMovesUD[2][2]=PosMoves[2][1];
+            PosMovesUD[2][1]=PosMoves[2][1];
             return PosMovesUD;
         }else if (OutOfBounds(x,y)=="RIGHT") {
             PosMovesUD[0][0]=PosMoves[0][0];
