@@ -1,6 +1,8 @@
 package controller;
 
 import model.board.Board;
+import model.piece.MovablePiece;
+import model.piece.Piece;
 import model.player.Player;
 import model.army.Army;
 import model.turn.Turn;
@@ -27,7 +29,7 @@ public class Controller {
 
         P1=new Player("Red");
         P2=new Player("Blue");
-        turn=new Turn();
+        turn=new Turn(P1);
         GAMEBOARD=new Board(P1,P2);
 
     }
@@ -42,7 +44,7 @@ public class Controller {
         P1=new Player("p1");
         P2=new Player("p2");
         GAMEBOARD=new Board(P1,P2);
-        turn=new Turn();
+        turn=new Turn(P1);
         setround(1);
     }
 
@@ -130,5 +132,22 @@ public class Controller {
 
     public Turn getTurn() {
         return turn;
+    }
+
+    /**
+     * <b>observer</b>:Returns if the piece that attacks the opponent has won. <br />
+     * <b>Postcondition:</b> returns if the piece has won.
+     * @param op ( opponent )
+     * @return true if the piece that makes the attack has higher power and false otherwise.
+     */
+
+    public int GreaterPow (MovablePiece current, MovablePiece op) {
+        if (current.getPower() == op.getPower()) {
+            return 0;
+        } else if (current.getPower() > op.getPower()){
+            return 1;
+        } else {
+            return -1;
+        }
     }
 }

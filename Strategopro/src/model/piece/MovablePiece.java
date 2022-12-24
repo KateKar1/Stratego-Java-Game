@@ -38,18 +38,6 @@ public class MovablePiece extends Piece{
         return power;
     }
 
-
-    /**
-     * <b>observer</b>:Returns if the piece that attacks the opponent has won. <br />
-     * <b>Postcondition:</b> returns if the piece has won.
-     * @param op ( opponent )
-     * @return true if the piece that makes the attack has higher power and false otherwise.
-     */
-
-    public boolean GreaterPow (Piece op){
-        return true;
-    }
-
     /**
      * <b>observer</b>:Returns true if a piece has been revived, also it changes the value of hasbeenrevived
      * to true. <br />

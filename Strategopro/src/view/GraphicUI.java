@@ -5,6 +5,7 @@ import controller.Controller;
 import model.army.Army;
 import model.piece.BeastRider;
 import model.piece.EmptyTiles;
+import model.piece.MovablePiece;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -148,7 +149,7 @@ public class GraphicUI extends JFrame implements ActionListener {
             System.out.println("Y button1 "+posY2);
             System.out.println("Selected:" +contr.getBoard().getBoard()[posX1][posY1].getname());
             System.out.println(contr.getBoard().OutOfBounds(posX1,posY1));
-            if(!contr.getBoard().getBoard()[posX1][posY1].getname().equals("EmptyTiles")) {
+            if(!contr.getBoard().getBoard()[posX1][posY1].getname().equals("EmptyTiles") && !contr.getBoard().getBoard()[posX1][posY1].getname().equals("Flag") && !contr.getBoard().getBoard()[posX1][posY1].getname().equals("Trap")) {
                 if (contr.getBoard().OutOfBounds(posX1, posY1) == "NOT") {
                     if (!et.ForbittenTiles(contr.getBoard().PossibleMoves(posX1, posY1)[0][0], contr.getBoard().PossibleMoves(posX1, posY1)[0][1])) {
                         buttons[contr.getBoard().PossibleMoves(posX1, posY1)[0][0]][contr.getBoard().PossibleMoves(posX1, posY1)[0][1]].setBorder(BorderFactory.createLineBorder(Color.blue, 5));
@@ -196,6 +197,7 @@ public class GraphicUI extends JFrame implements ActionListener {
                 buttons[contr.getBoard().PossibleMoves(posX1, posY1)[1][0]][contr.getBoard().PossibleMoves(posX1, posY1)[1][1]].setBorder(BorderFactory.createLineBorder(Color.DARK_GRAY));
                 buttons[contr.getBoard().PossibleMoves(posX1, posY1)[2][0]][contr.getBoard().PossibleMoves(posX1, posY1)[2][1]].setBorder(BorderFactory.createLineBorder(Color.DARK_GRAY));
                 buttons[contr.getBoard().PossibleMoves(posX1, posY1)[3][0]][contr.getBoard().PossibleMoves(posX1, posY1)[3][1]].setBorder(BorderFactory.createLineBorder(Color.DARK_GRAY));
+
             }else if (contr.getBoard().OutOfBounds(posX1,posY1)=="UP"||contr.getBoard().OutOfBounds(posX1,posY1)=="DOWN"||contr.getBoard().OutOfBounds(posX1,posY1)=="LEFT"||contr.getBoard().OutOfBounds(posX1,posY1)=="RIGHT"){
                 buttons[contr.getBoard().PossibleMoves(posX1, posY1)[0][0]][contr.getBoard().PossibleMoves(posX1, posY1)[0][1]].setBorder(BorderFactory.createLineBorder(Color.DARK_GRAY));
                 buttons[contr.getBoard().PossibleMoves(posX1, posY1)[1][0]][contr.getBoard().PossibleMoves(posX1, posY1)[1][1]].setBorder(BorderFactory.createLineBorder(Color.DARK_GRAY));
@@ -207,10 +209,14 @@ public class GraphicUI extends JFrame implements ActionListener {
                 buttons[contr.getBoard().PossibleMoves(posX1, posY1)[1][0]][contr.getBoard().PossibleMoves(posX1, posY1)[1][1]].setBorder(BorderFactory.createLineBorder(Color.DARK_GRAY));
                 System.out.println("here");
             }
-            if(!et.ForbittenTiles(posX2, posY2) && !contr.getBoard().getBoard()[posX1][posY1].getname().equals("EmptyTiles")){
+            if(!et.ForbittenTiles(posX2, posY2) && !contr.getBoard().getBoard()[posX1][posY1].getname().equals("EmptyTiles") && contr.getBoard().IsPossibleMove(posX1,posY1,posX2,posY2) && !contr.getBoard().getBoard()[posX1][posY1].getname().equals("Flag") && !contr.getBoard().getBoard()[posX1][posY1].getname().equals("Trap")){
                 SwitchButtons();
                 contr.getBoard().switchBoard(posX1,posY1,posX2,posY2);
+                if(contr.GreaterPow((MovablePiece) contr.getBoard().getBoard()[posX1][posY1], (MovablePiece) contr.getBoard().getBoard()[posX2][posY2])==0){
+
+                }
             }
+
             System.out.println();
             //System.out.println("First "+buttons[posIa][posJa].getName()+" Second "+buttons[posIb][posJb].getName());
             buttonpressed = false;

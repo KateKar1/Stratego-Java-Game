@@ -1,5 +1,6 @@
 package model.capturedpieces;
 
+import model.piece.MovablePiece;
 import model.piece.Piece;
 
 import java.util.ArrayList;
@@ -14,7 +15,11 @@ public class CapturedPieces {
      * An array list which stores all the captured pieces.
      */
 
-    private ArrayList<Piece> CapturedPieces;
+    private ArrayList<MovablePiece> CapturedPieces;
+
+    public CapturedPieces(){
+        CapturedPieces=new ArrayList<>();
+    }
 
     /**
      * <b>accessor</b>:Returns the defeated pieces <br />
@@ -33,8 +38,8 @@ public class CapturedPieces {
      * @param piece
      */
 
-    public void AddPiece (Piece piece){
-
+    public void KillPiece (MovablePiece piece){
+        CapturedPieces.add(piece);
     }
 
 }

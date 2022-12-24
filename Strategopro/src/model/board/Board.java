@@ -206,4 +206,33 @@ public class Board {
         return null;
     }
 
+    public boolean IsPossibleMove(int x, int y, int x2, int y2){
+        if(OutOfBounds(x,y)=="UP" || OutOfBounds(x,y)=="DOWN" || OutOfBounds(x,y)=="LEFT" || OutOfBounds(x,y)=="RIGHT"){
+            if(PossibleMoves(x,y)[0][0] == x2 && PossibleMoves(x,y)[0][1] == y2){
+                return true;
+            }else if (PossibleMoves(x,y)[1][0] == x2 && PossibleMoves(x,y)[1][1] == y2){
+                return true;
+            }else if (PossibleMoves(x,y)[2][0] == x2 && PossibleMoves(x,y)[2][1] == y2){
+                return true;
+            }
+        }else if(OutOfBounds(x,y)=="TOPLCORNER" || OutOfBounds(x,y)=="TOPRCORNER" || OutOfBounds(x,y)=="DOWNLCORNER" || OutOfBounds(x,y)=="DOWNRCORNER"){
+            if(PossibleMoves(x,y)[0][0] == x2 && PossibleMoves(x,y)[0][1] == y2){
+                return true;
+            }else if (PossibleMoves(x,y)[1][0] == x2 && PossibleMoves(x,y)[1][1] == y2) {
+                return true;
+            }
+        }else if(OutOfBounds(x,y)=="NOT"){
+            if(PossibleMoves(x,y)[0][0] == x2 && PossibleMoves(x,y)[0][1] == y2){
+                return true;
+            }else if (PossibleMoves(x,y)[1][0] == x2 && PossibleMoves(x,y)[1][1] == y2){
+                return true;
+            }else if (PossibleMoves(x,y)[2][0] == x2 && PossibleMoves(x,y)[2][1] == y2){
+                return true;
+            }else if (PossibleMoves(x,y)[3][0] == x2 && PossibleMoves(x,y)[3][1] == y2){
+                return true;
+            }
+        }
+        return false;
+    }
+
 }
