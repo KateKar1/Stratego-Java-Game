@@ -143,7 +143,7 @@ public class GraphicUI extends JFrame implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         if (!buttonpressed) {
-            buttonpressed = true;
+//            buttonpressed = true;
             JButton button1 = (JButton) e.getSource();
             posX1 = Integer.parseInt(String.valueOf(button1.getName().charAt(0)));
             System.out.println("X button1 "+posX1);
@@ -151,9 +151,10 @@ public class GraphicUI extends JFrame implements ActionListener {
             System.out.println("Y button1 "+posY2);
             System.out.println("Selected:" +contr.getBoard().getBoard()[posX1][posY1].getname());
             System.out.println(contr.getBoard().OutOfBounds(posX1,posY1));
-            if(contr.getTurn().getTurn().getName()==contr.getBoard().getBoard()[posX1][posX2].getColour()) {
+            if(contr.getTurn().getTurn().getName()==contr.getBoard().getBoard()[posX1][posY1].getColour()) {
                 System.out.println(contr.getTurn().getTurn().getName());
                 if (!contr.getBoard().getBoard()[posX1][posY1].getname().equals("EmptyTiles") && !contr.getBoard().getBoard()[posX1][posY1].getname().equals("Flag") && !contr.getBoard().getBoard()[posX1][posY1].getname().equals("Trap")) {
+                    buttonpressed = true;
                     if (contr.getBoard().OutOfBounds(posX1, posY1) == "NOT") {
                         if (!et.ForbittenTiles(contr.getBoard().PossibleMoves(posX1, posY1)[0][0], contr.getBoard().PossibleMoves(posX1, posY1)[0][1])) {
                             buttons[contr.getBoard().PossibleMoves(posX1, posY1)[0][0]][contr.getBoard().PossibleMoves(posX1, posY1)[0][1]].setBorder(BorderFactory.createLineBorder(Color.blue, 5));
@@ -202,16 +203,37 @@ public class GraphicUI extends JFrame implements ActionListener {
                 buttons[contr.getBoard().PossibleMoves(posX1, posY1)[1][0]][contr.getBoard().PossibleMoves(posX1, posY1)[1][1]].setBorder(BorderFactory.createLineBorder(Color.DARK_GRAY));
                 buttons[contr.getBoard().PossibleMoves(posX1, posY1)[2][0]][contr.getBoard().PossibleMoves(posX1, posY1)[2][1]].setBorder(BorderFactory.createLineBorder(Color.DARK_GRAY));
                 buttons[contr.getBoard().PossibleMoves(posX1, posY1)[3][0]][contr.getBoard().PossibleMoves(posX1, posY1)[3][1]].setBorder(BorderFactory.createLineBorder(Color.DARK_GRAY));
+                for(int i=0;i<4;i++){
+                    for(int j=0;j<1;j++){
+                        if(et.ForbittenTiles(contr.getBoard().PossibleMoves(posX1, posY1)[i][j],contr.getBoard().PossibleMoves(posX1, posY1)[i][j+1])){
+                            buttons[contr.getBoard().PossibleMoves(posX1, posY1)[i][j]][contr.getBoard().PossibleMoves(posX1, posY1)[i][j+1]].setBorder(BorderFactory.createEmptyBorder());
+                        }
+                    }
+                }
 
             }else if (contr.getBoard().OutOfBounds(posX1,posY1)=="UP"||contr.getBoard().OutOfBounds(posX1,posY1)=="DOWN"||contr.getBoard().OutOfBounds(posX1,posY1)=="LEFT"||contr.getBoard().OutOfBounds(posX1,posY1)=="RIGHT"){
                 buttons[contr.getBoard().PossibleMoves(posX1, posY1)[0][0]][contr.getBoard().PossibleMoves(posX1, posY1)[0][1]].setBorder(BorderFactory.createLineBorder(Color.DARK_GRAY));
                 buttons[contr.getBoard().PossibleMoves(posX1, posY1)[1][0]][contr.getBoard().PossibleMoves(posX1, posY1)[1][1]].setBorder(BorderFactory.createLineBorder(Color.DARK_GRAY));
                 buttons[contr.getBoard().PossibleMoves(posX1, posY1)[2][0]][contr.getBoard().PossibleMoves(posX1, posY1)[2][1]].setBorder(BorderFactory.createLineBorder(Color.DARK_GRAY));
+                for(int i=0;i<3;i++){
+                    for(int j=0;j<1;j++){
+                        if(et.ForbittenTiles(contr.getBoard().PossibleMoves(posX1, posY1)[i][j],contr.getBoard().PossibleMoves(posX1, posY1)[i][j+1])){
+                            buttons[contr.getBoard().PossibleMoves(posX1, posY1)[i][j]][contr.getBoard().PossibleMoves(posX1, posY1)[i][j+1]].setBorder(BorderFactory.createEmptyBorder());
+                        }
+                    }
+                }
             }else if (contr.getBoard().OutOfBounds(posX1,posY1)=="TOPRCORNER"||contr.getBoard().OutOfBounds(posX1,posY1)=="TOPLCORNER"||contr.getBoard().OutOfBounds(posX1,posY1)=="DOWNLCORNER"||contr.getBoard().OutOfBounds(posX1,posY1)=="DOWNRCORNER"){
                 buttons[contr.getBoard().PossibleMoves(posX1, posY1)[0][0]][contr.getBoard().PossibleMoves(posX1, posY1)[0][1]].setBorder(BorderFactory.createLineBorder(Color.DARK_GRAY));
                 buttons[contr.getBoard().PossibleMoves(posX1, posY1)[1][0]][contr.getBoard().PossibleMoves(posX1, posY1)[1][1]].setBorder(BorderFactory.createLineBorder(Color.DARK_GRAY));
+                for(int i=0;i<2;i++){
+                    for(int j=0;j<1;j++){
+                        if(et.ForbittenTiles(contr.getBoard().PossibleMoves(posX1, posY1)[i][j],contr.getBoard().PossibleMoves(posX1, posY1)[i][j+1])){
+                            buttons[contr.getBoard().PossibleMoves(posX1, posY1)[i][j]][contr.getBoard().PossibleMoves(posX1, posY1)[i][j+1]].setBorder(BorderFactory.createEmptyBorder());
+                        }
+                    }
+                }
             }
-            if(contr.getTurn().getTurn().getName()==contr.getBoard().getBoard()[posX1][posX2].getColour()) {
+            if(contr.getTurn().getTurn().getName()==contr.getBoard().getBoard()[posX1][posY1].getColour() && contr.getBoard().IsPossibleMove(posX1, posY1, posX2, posY2)) {
                 if (!et.ForbittenTiles(posX2, posY2) && !contr.getBoard().getBoard()[posX1][posY1].getname().equals("EmptyTiles") && contr.getBoard().IsPossibleMove(posX1, posY1, posX2, posY2) && !contr.getBoard().getBoard()[posX1][posY1].getname().equals("Flag") && !contr.getBoard().getBoard()[posX1][posY1].getname().equals("Trap")) {
                     SwitchButtons();
                     contr.getBoard().switchBoard(posX1, posY1, posX2, posY2);
@@ -224,10 +246,12 @@ public class GraphicUI extends JFrame implements ActionListener {
                     }
                 }
                 contr.getTurn().changeTurn();
+                buttonpressed = false;
             }
+
             System.out.println();
             //System.out.println("First "+buttons[posIa][posJa].getName()+" Second "+buttons[posIb][posJb].getName());
-            buttonpressed = false;
+//            buttonpressed = false;
 
         }
 
