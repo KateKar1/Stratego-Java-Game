@@ -9,6 +9,8 @@ import model.capturedpieces.CapturedPieces;
 
 public class Player {
 
+    private Player opponent;
+
     /**
      * The player's name.
      */
@@ -217,4 +219,11 @@ public class Player {
         numofrescues++;
     }
 
+    public void setOpponent(Player op){
+        opponent=op;
+    }
+
+    public Player getOpponent() {
+        return opponent;
+    }
 }

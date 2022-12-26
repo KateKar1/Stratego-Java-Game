@@ -22,9 +22,14 @@ public class Turn {
     public Turn(Player player){
         PlayerID = player;
     }
-    public void changeTurn(Player player){
-        this.PlayerID = player;
+    public void changeTurn(){
+        this.PlayerID=PlayerID.getOpponent();
     }
+
+    public Player getTurn(){
+        return PlayerID;
+    }
+
     /**
      * <b>observer</b>:It observes if a player has moved a piece <br />
      * @return true if he has moved a piece and false if he has not.

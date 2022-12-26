@@ -1,7 +1,6 @@
 package model.piece;
 
 import javax.swing.*;
-import java.awt.*;
 
 /**
  * The class Piece represents all the pieces in the game and has some useful methods.
@@ -9,7 +8,7 @@ import java.awt.*;
 
 public abstract class Piece {
 
-    private String color;
+    private int power;
 
     /**
      * protected field image represents the image of each piece in the game.
@@ -23,10 +22,10 @@ public abstract class Piece {
     protected int posX,posY;
 
     /**
-     * protected field colour represents the colour of each piece in the game.
+     * private field colour represents the colour of each piece in the game.
      */
 
-    protected String colour;
+    private String colour;
 
     /**
      * protected field name represents the name of each piece in the game.
@@ -77,11 +76,23 @@ public abstract class Piece {
     }
 
     public void SetImage(String color){
-        this.color=color;
+        this.colour=color;
     }
 
     public ImageIcon GetImage(){
         return image;
+    }
+
+    public int getPower(){
+        return power;
+    }
+
+    public void setColour(String c){
+        colour=c;
+    }
+
+    public String getColour(){
+        return colour;
     }
 
 }

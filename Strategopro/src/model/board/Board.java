@@ -35,6 +35,7 @@ public class Board {
         for(int i=0; i<3; i++) {
             for (int j = 0; j < 10; j++) {
                 B[i][j] = p1.getArmy().getPArmy().get(counter);
+                B[i][j].setColour("Blue");
                 //System.out.println("Piece:"+B[i][j].getname());
                 counter++;
             }
@@ -51,6 +52,7 @@ public class Board {
         for(int i=5; i<8; i++) {
             for (int j = 0; j < 10; j++) {
                 B[i][j] = p2.getArmy().getPArmy().get(counter);
+                B[i][j].setColour("Red");
                 counter++;
             }
         }
@@ -234,5 +236,12 @@ public class Board {
         }
         return false;
     }
+
+
+
+//    public String getColor(){
+//        return
+//
+//    }
 
 }

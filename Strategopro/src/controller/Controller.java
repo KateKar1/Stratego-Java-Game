@@ -29,6 +29,8 @@ public class Controller {
 
         P1=new Player("Red");
         P2=new Player("Blue");
+        P1.setOpponent(P2);
+        P2.setOpponent(P1);
         turn=new Turn(P1);
         GAMEBOARD=new Board(P1,P2);
 
@@ -141,7 +143,7 @@ public class Controller {
      * @return true if the piece that makes the attack has higher power and false otherwise.
      */
 
-    public int GreaterPow (MovablePiece current, MovablePiece op) {
+    public int GreaterPow (Piece current, Piece op) {
         if (current.getPower() == op.getPower()) {
             return 0;
         } else if (current.getPower() > op.getPower()){
