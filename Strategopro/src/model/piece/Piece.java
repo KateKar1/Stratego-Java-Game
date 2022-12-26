@@ -16,6 +16,8 @@ public abstract class Piece {
 
     protected ImageIcon image;
 
+    protected ImageIcon Hiddenimage;
+
     /**
      * protected fields posX and posY represent the coordinates x and y of each piece in the game.
      */
@@ -83,6 +85,18 @@ public abstract class Piece {
         return image;
     }
 
+    public void setHiddenimage(String color) {
+        if (color == "Blue") {
+            Hiddenimage = new ImageIcon("src/resources/bluepieces/blueHidden.png");
+        }else if(color == "Red"){
+            Hiddenimage = new ImageIcon("src/resources/redpieces/redHidden.png");
+        }
+    }
+
+    public ImageIcon getHiddenimage() {
+        return Hiddenimage;
+    }
+
     public int getPower(){
         return power;
     }
@@ -94,5 +108,6 @@ public abstract class Piece {
     public String getColour(){
         return colour;
     }
+
 
 }

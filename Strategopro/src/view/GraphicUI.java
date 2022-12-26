@@ -263,5 +263,4 @@ public class GraphicUI extends JFrame implements ActionListener {
         buttons[posX2][posY2].setIcon(icon);
     }
 
-
 }
