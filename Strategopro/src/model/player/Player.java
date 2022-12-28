@@ -56,7 +56,6 @@ public class Player {
     public Player(String name){
         this.name=name;
         army = new Army(name);
-        army.setArmy();
         hasplayed=false;
         mycapturedpieces = new CapturedPieces();
         numofattacks=0;

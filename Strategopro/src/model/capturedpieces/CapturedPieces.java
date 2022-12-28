@@ -15,7 +15,7 @@ public class CapturedPieces {
      * An array list which stores all the captured pieces.
      */
 
-    private ArrayList<MovablePiece> CapturedPieces;
+    private ArrayList<Piece> CapturedPieces;
 
     public CapturedPieces(){
         CapturedPieces=new ArrayList<>();
@@ -42,4 +42,7 @@ public class CapturedPieces {
         CapturedPieces.add(piece);
     }
 
+    public ArrayList<Piece> getCapturedPieces() {
+        return CapturedPieces;
+    }
 }

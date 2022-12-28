@@ -57,6 +57,8 @@ public class Army {
 
     public Army(String name){
         setName(name);
+        setArmy();
+        setIcons();
     }
 
     /**
@@ -170,6 +172,13 @@ public class Army {
 
     public ArrayList<Piece> getDecreasedArmy(){
         return DecreasedArmyPieces;
+    }
+
+    public void setIcons(){
+        for (int i = 0;i < ArmyPieces.size();i++){
+            ArmyPieces.get(i).SetImage(name);
+            ArmyPieces.get(i).setHiddenimage(name);
+        }
     }
 
 }
