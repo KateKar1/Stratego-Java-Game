@@ -263,7 +263,6 @@ public class GraphicUI extends JFrame implements ActionListener {
                         PrintList1();
                         DeleteButtons(posX1,posY1);
                         DeleteButtons(posX2,posY2);
-                        System.out.println(contr.getPlayer1().getMycapturedpieces().getCapturedPieces().get(0));
                         System.out.println("0");
                     } else if (contr.GreaterPow(contr.getBoard().getBoard()[posX1][posY1], contr.getBoard().getBoard()[posX2][posY2]) == 1) {
                         if(contr.getTurn().getTurn().getName()==contr.getPlayer1().getName()){

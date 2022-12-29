@@ -87,7 +87,7 @@ public class Army {
      */
 
     public void setArmy(){
-        ArmyPieces = new ArrayList<Piece>();
+        ArmyPieces = new ArrayList<>();
         ArmyPieces.add(Br1);
         ArmyPieces.add(Br2);
         ArmyPieces.add(Br3);
