@@ -45,14 +45,14 @@ public class Controller {
      * <p><b>Postcondition:</b> Creates a new Controller Object with mode Decreased Army</p>
      */
 
-    public Controller(int mode){
-
-        P1=new Player("p1");
-        P2=new Player("p2");
-        GAMEBOARD=new Board(P1,P2);
-        turn=new Turn(P1);
-        setround(1);
-    }
+//    public Controller(int mode){
+//
+//        P1=new Player("p1");
+//        P2=new Player("p2");
+//        GAMEBOARD=new Board(P1,P2);
+//        turn=new Turn(P1);
+//        setround(1);
+//    }
 
     /**
      * <b>transformer</b>: It sets the number of the round<br />

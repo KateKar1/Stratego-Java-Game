@@ -38,7 +38,7 @@ public class GraphicUI extends JFrame implements ActionListener {
     private Checkbox c1 = new Checkbox();
     private Checkbox c2 = new Checkbox();
     private JPanel SecondMPanel = new JPanel();
-    private JLabel PlayerTurn1 = new JLabel("Player 1 turn");
+    private JLabel PlayerTurn = new JLabel();
     private JLabel PlayerTurn2 = new JLabel("Player 2 turn");
     private JPanel ThirdMPanel = new JPanel();
     private boolean PieceSelected, buttonpressed = false;
@@ -77,8 +77,15 @@ public class GraphicUI extends JFrame implements ActionListener {
     private void CreateSecondPanel(){
         SecondMPanel.setPreferredSize(new Dimension(400, 200));
         SecondMPanel.setBackground(Color.white);
-        PlayerTurn1.setFont(new Font("Arial", Font.PLAIN, 30));
-        SecondMPanel.add(PlayerTurn1);
+        if(contr.getTurn().getTurn().getName()=="Red") {
+            PlayerTurn.setText("RED");
+            PlayerTurn.setFont(new Font("Arial", Font.PLAIN, 30));
+        }
+        else{
+            PlayerTurn.setText("BLUE");
+            PlayerTurn.setFont(new Font("Arial", Font.PLAIN, 30));
+        }
+        SecondMPanel.add(PlayerTurn);
         MENU.add(SecondMPanel);
     }
 
