@@ -1,11 +1,13 @@
 package controller;
 
 import model.board.Board;
+import model.piece.EmptyTiles;
 import model.piece.MovablePiece;
 import model.piece.Piece;
 import model.player.Player;
 import model.army.Army;
 import model.turn.Turn;
+import view.GraphicUI;
 
 /**
  * Controller is the class which controls all the other classes
@@ -19,6 +21,8 @@ public class Controller {
     private Player P1,P2;
     private Board GAMEBOARD;
     private Turn turn;
+
+    private GraphicUI g;
 
     /**
      * Constructor
@@ -148,8 +152,12 @@ public class Controller {
             return 0;
         } else if (current.getPower() > op.getPower()){
             return 1;
-        } else {
+        } else if (current.getPower() < op.getPower()) {
             return -1;
         }
+        return 100;
     }
+
 }
+
+

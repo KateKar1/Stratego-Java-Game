@@ -1,26 +1,13 @@
 package view;
 
-import com.sun.xml.internal.messaging.saaj.soap.ver1_2.Body1_2Impl;
+import com.sun.deploy.security.WIExplorerMyKeyStore;
 import controller.Controller;
-import model.army.Army;
-import model.piece.BeastRider;
 import model.piece.EmptyTiles;
-import model.piece.MovablePiece;
-import model.turn.Turn;
-
-import javax.imageio.ImageIO;
 import javax.swing.*;
+import javax.xml.stream.Location;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-//import java.awt.event.MouseEvent;
-//import java.awt.event.MouseListener;
-//import java.io.IOException;
-//import java.util.Arrays;
-//import java.util.Objects;
-//import java.util.logging.Level;
-//import java.util.logging.Logger;
-import model.turn.Turn;
 
 /**
  * This class creates the jbuttons
@@ -35,10 +22,25 @@ public class GraphicUI extends JFrame implements ActionListener {
     private Controller controller;
     private JLabel Rules, Stats, Captures, DecArmy, NoRet, Turn, AttPerc, Rec, Round;
     private JLabel TotCap;
+    private JLabel text1 = new JLabel("ΕΝΕΡΓΟΙ ΚΑΝΟΝΕΣ");
+    private JLabel text2 = new JLabel("ΣΤΑΤΙΣΤΙΚΑ");
+    private JLabel text3 = new JLabel("ΑΙΧΜΑΛΩΤΙΣΕΙΣ");
     private ImageIcon[] CapturedPieces;
     private JDesktopPane Game;
     private Controller contr;
-    private JFrame GF = new JFrame(); //( GameFrame )
+    private JFrame Frame = new JFrame();
+    private JPanel GameBoard = new JPanel(); //( GameFrame )
+    private JPanel BackGameBoard = new JPanel(new BorderLayout());
+    private JPanel MENU = new JPanel();
+    private JPanel FirstMPanel = new JPanel();
+    private JLabel t1 = new JLabel("Μειωμένος Στρατός");
+    private JLabel t2 = new JLabel("Καμία Υποχώριση");
+    private Checkbox c1 = new Checkbox();
+    private Checkbox c2 = new Checkbox();
+    private JPanel SecondMPanel = new JPanel();
+    private JLabel PlayerTurn1 = new JLabel("Player 1 turn");
+    private JLabel PlayerTurn2 = new JLabel("Player 2 turn");
+    private JPanel ThirdMPanel = new JPanel();
     private boolean PieceSelected, buttonpressed = false;
     private JButton SelectedButton;
     private String cardname;
@@ -56,13 +58,82 @@ public class GraphicUI extends JFrame implements ActionListener {
      * A new game starts.
      */
     public GraphicUI() {
-        GF.setLayout(new GridLayout(8, 10));
-        GF.setSize(1000, 1000);
-        contr = new Controller();
-        GF.setDefaultCloseOperation(EXIT_ON_CLOSE);
-        init_game();
-        GF.setVisible(true);
+        CreateGameFrame();
     }
+
+    private void CreateFirstPanel(){
+        FirstMPanel.setPreferredSize(new Dimension(400, 75));
+        FirstMPanel.setBackground(Color.white);
+        t1.setFont(new Font("Arial", Font.PLAIN, 25));
+        FirstMPanel.add(t1);
+        FirstMPanel.add(c1);
+        t2.setFont(new Font("Arial", Font.PLAIN, 25));
+        FirstMPanel.add(t2);
+        FirstMPanel.add(c2);
+        FirstMPanel.setVisible(true);
+        MENU.add(FirstMPanel);
+    }
+
+    private void CreateSecondPanel(){
+        SecondMPanel.setPreferredSize(new Dimension(400, 200));
+        SecondMPanel.setBackground(Color.white);
+        PlayerTurn1.setFont(new Font("Arial", Font.PLAIN, 30));
+        SecondMPanel.add(PlayerTurn1);
+        MENU.add(SecondMPanel);
+    }
+
+    private void CreateThirdPanel(){
+        ThirdMPanel.setPreferredSize(new Dimension(400, 400));
+
+        MENU.add(ThirdMPanel);
+    }
+
+    private void CreateMenu(){
+        MENU.setPreferredSize(new Dimension(400, 1000));
+        MENU.setBackground(Color.getHSBColor(120, 30, 400));
+        text1.setPreferredSize(new Dimension(300,50));
+        text1.setFont(new Font("Arial", Font.PLAIN, 30));
+        MENU.add(text1);
+        CreateFirstPanel();
+        text2.setPreferredSize(new Dimension(180,50));
+        text2.setFont(new Font("Arial", Font.PLAIN, 30));
+        MENU.add(text2);
+        CreateSecondPanel();
+        text3.setPreferredSize(new Dimension(230,50));
+        text3.setFont(new Font("Arial", Font.PLAIN, 30));
+        MENU.add(text3);
+        CreateThirdPanel();
+        MENU.setVisible(true);
+    }
+
+    private void CreateGame(){
+        CreateGameBoard();
+        BackGameBoard.setSize(1400,1000);
+        BackGameBoard.setBackground(Color.red);
+        CreateMenu();
+        BackGameBoard.add(GameBoard, BorderLayout.WEST);
+        BackGameBoard.add(MENU);
+        BackGameBoard.setVisible(true);
+    }
+
+    private void CreateGameBoard(){
+        GameBoard.setLayout(new GridLayout(8, 10));
+        GameBoard.setSize(1000, 1000);
+        contr = new Controller();
+        init_game();
+        GameBoard.setVisible(true);
+    }
+
+    private void CreateGameFrame(){
+        CreateGame();
+        Frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        Frame.add(BackGameBoard);
+        Frame.pack();
+        Frame.setLocationRelativeTo(null);
+        Frame.setResizable(false);
+        Frame.setVisible(true);
+    }
+
 
     public ImageIcon scaleImage(ImageIcon icon, int w, int h) {
         int nw = icon.getIconWidth();
@@ -94,8 +165,7 @@ public class GraphicUI extends JFrame implements ActionListener {
                 B.setName(""+i+j);
                 B.addActionListener(this);
                 buttons[i][j]=B;
-                GF.add(buttons[i][j]);
-                //System.out.println(buttons[i][j].getName());
+                GameBoard.add(buttons[i][j]);
                 counter++;
             }
         }
@@ -109,8 +179,7 @@ public class GraphicUI extends JFrame implements ActionListener {
                 B.setBorder(BorderFactory.createLineBorder(Color.DARK_GRAY));
                 B.addActionListener(this);
                 buttons[i][j]=B;
-                GF.add(buttons[i][j]);
-                //System.out.println(buttons[i][j].getName());
+                GameBoard.add(buttons[i][j]);
                 counter++;
                 if (et.ForbittenTiles(i, j)) {
                     buttons[i][j].setBackground(Color.getHSBColor(120, 30, 400));
@@ -132,8 +201,7 @@ public class GraphicUI extends JFrame implements ActionListener {
                 B.setName(""+i+j);
                 B.addActionListener(this);
                 buttons[i][j]=B;
-                GF.add(buttons[i][j]);
-                //System.out.println(buttons[i][j].getName());
+                GameBoard.add(buttons[i][j]);
                 counter++;
             }
         }
@@ -201,16 +269,10 @@ public class GraphicUI extends JFrame implements ActionListener {
                     }
                 }
             }
-            } else {
+        } else {
             JButton button2 = (JButton) e.getSource();
             posX2 = Integer.parseInt(String.valueOf(button2.getName().charAt(0)));
-            //System.out.println("X button2 "+posIb);
             posY2 = Integer.parseInt(String.valueOf(button2.getName().charAt(1)));
-            //System.out.println("Y button2 "+posJb);
-//            buttons[contr.getBoard().PossibleMoves(posX1,posY1)[0][0]][contr.getBoard().PossibleMoves(posX1,posY1)[0][1]].setBorder(BorderFactory.createEmptyBorder());
-//            buttons[contr.getBoard().PossibleMoves(posX1,posY1)[1][0]][contr.getBoard().PossibleMoves(posX1,posY1)[1][1]].setBorder(BorderFactory.createEmptyBorder());
-//            buttons[contr.getBoard().PossibleMoves(posX1,posY1)[2][0]][contr.getBoard().PossibleMoves(posX1,posY1)[2][1]].setBorder(BorderFactory.createEmptyBorder());
-//            buttons[contr.getBoard().PossibleMoves(posX1,posY1)[3][0]][contr.getBoard().PossibleMoves(posX1,posY1)[3][1]].setBorder(BorderFactory.createEmptyBorder());
             if(contr.getBoard().OutOfBounds(posX1,posY1)=="NOT") {
                 buttons[contr.getBoard().PossibleMoves(posX1, posY1)[0][0]][contr.getBoard().PossibleMoves(posX1, posY1)[0][1]].setBorder(BorderFactory.createLineBorder(Color.DARK_GRAY));
                 buttons[contr.getBoard().PossibleMoves(posX1, posY1)[1][0]][contr.getBoard().PossibleMoves(posX1, posY1)[1][1]].setBorder(BorderFactory.createLineBorder(Color.DARK_GRAY));
@@ -250,58 +312,19 @@ public class GraphicUI extends JFrame implements ActionListener {
                 if (!et.ForbittenTiles(posX2, posY2) && !contr.getBoard().getBoard()[posX1][posY1].getname().equals("EmptyTiles") && contr.getBoard().IsPossibleMove(posX1, posY1, posX2, posY2) && !contr.getBoard().getBoard()[posX1][posY1].getname().equals("Flag") && !contr.getBoard().getBoard()[posX1][posY1].getname().equals("Trap")) {
                     SwitchButtons();
                     contr.getBoard().switchBoard(posX1, posY1, posX2, posY2);
-                    if (contr.GreaterPow(contr.getBoard().getBoard()[posX1][posY1], contr.getBoard().getBoard()[posX2][posY2]) == 0){
-                        if(contr.getTurn().getTurn().getName()==contr.getPlayer1().getName()) {
-                            contr.getPlayer1().getMycapturedpieces().getCapturedPieces().add(contr.getBoard().getBoard()[posX2][posY2]);
-                            contr.getPlayer2().getMycapturedpieces().getCapturedPieces().add(contr.getBoard().getBoard()[posX1][posY1]);
-                        }else if(contr.getTurn().getTurn().getName()==contr.getPlayer2().getName()){
-                            contr.getPlayer1().getMycapturedpieces().getCapturedPieces().add(contr.getBoard().getBoard()[posX1][posY1]);
-                            contr.getPlayer2().getMycapturedpieces().getCapturedPieces().add(contr.getBoard().getBoard()[posX2][posY2]);
-                        }
-                        contr.getBoard().getBoard()[posX1][posY1]=new EmptyTiles();
-                        contr.getBoard().getBoard()[posX2][posY2]=new EmptyTiles();
-                        PrintList1();
-                        DeleteButtons(posX1,posY1);
-                        DeleteButtons(posX2,posY2);
-                        System.out.println("0");
-                    } else if (contr.GreaterPow(contr.getBoard().getBoard()[posX1][posY1], contr.getBoard().getBoard()[posX2][posY2]) == 1) {
-                        if(contr.getTurn().getTurn().getName()==contr.getPlayer1().getName()){
-                            contr.getPlayer1().getMycapturedpieces().getCapturedPieces().add(contr.getBoard().getBoard()[posX2][posY2]);
-                        }else if(contr.getTurn().getTurn().getName()==contr.getPlayer2().getName()){
-                            contr.getPlayer2().getMycapturedpieces().getCapturedPieces().add(contr.getBoard().getBoard()[posX2][posY2]);
-                        }
-                        contr.getBoard().getBoard()[posX2][posY2]=new EmptyTiles();
-                        PrintList1();
-                        DeleteButtons(posX2,posY2);
-                        System.out.println("1");
-                    } else if (contr.GreaterPow(contr.getBoard().getBoard()[posX1][posY1], contr.getBoard().getBoard()[posX2][posY2]) == -1) {
-                        System.out.println("-1");
-                        if(contr.getTurn().getTurn().getName()==contr.getPlayer1().getName()){
-                            contr.getPlayer2().getMycapturedpieces().getCapturedPieces().add(contr.getBoard().getBoard()[posX1][posY1]);
-                        }
-                        else if(contr.getTurn().getTurn().getName()==contr.getPlayer2().getName()){
-                            contr.getPlayer1().getMycapturedpieces().getCapturedPieces().add(contr.getBoard().getBoard()[posX1][posY1]);
-                        }
-                        contr.getBoard().getBoard()[posX1][posY1]=new EmptyTiles();
-                        DeleteButtons(posX1,posY1);
-                        PrintList1();
-                    }
+                    Attack();
                 }
                 hideButtons();
                 contr.getTurn().changeTurn();
                 buttonpressed = false;
             }
-
             System.out.println();
-            //System.out.println("First "+buttons[posIa][posJa].getName()+" Second "+buttons[posIb][posJb].getName());
-//            buttonpressed = false;
-
         }
 
     }
 
     public void SwitchButtons(){
-        ImageIcon icon =(ImageIcon) buttons[posX1][posY1].getIcon();
+        ImageIcon icon = (ImageIcon) buttons[posX1][posY1].getIcon();
         buttons[posX1][posY1].setIcon(buttons[posX2][posY2].getIcon());
         buttons[posX2][posY2].setIcon(icon);
     }
@@ -310,9 +333,69 @@ public class GraphicUI extends JFrame implements ActionListener {
         buttons[x][y].setIcon(null);
     }
 
+    public void Attack() {
+        if (contr.getBoard().getBoard()[posX1][posY1].getColour() != contr.getBoard().getBoard()[posX2][posY2].getColour() && contr.getBoard().getBoard()[posX2][posY2].getColour() != contr.getBoard().getBoard()[posX1][posY1].getColour()) {
+            if (!contr.getBoard().getBoard()[posX1][posY1].getname().equals("EmptyTiles") && !contr.getBoard().getBoard()[posX2][posY2].getname().equals("EmptyTiles")) {
+                if (contr.GreaterPow(contr.getBoard().getBoard()[posX1][posY1], contr.getBoard().getBoard()[posX2][posY2]) == 0) {
+                    if (contr.getTurn().getTurn().getName() == contr.getPlayer1().getName()) {
+                        System.out.println(contr.getTurn().getTurn().getName());
+                        contr.getPlayer1().getMycapturedpieces().getCapturedPieces().add(contr.getBoard().getBoard()[posX2][posY2]);
+                        contr.getPlayer2().getMycapturedpieces().getCapturedPieces().add(contr.getBoard().getBoard()[posX1][posY1]);
+                    } else if (contr.getTurn().getTurn().getName() == contr.getPlayer2().getName()) {
+                        System.out.println(contr.getTurn().getTurn().getName());
+                        contr.getPlayer1().getMycapturedpieces().getCapturedPieces().add(contr.getBoard().getBoard()[posX1][posY1]);
+                        contr.getPlayer2().getMycapturedpieces().getCapturedPieces().add(contr.getBoard().getBoard()[posX2][posY2]);
+                    }
+                    contr.getBoard().getBoard()[posX1][posY1] = et;
+                    contr.getBoard().getBoard()[posX2][posY2] = et;
+                    PrintList1();
+                    PrintList2();
+                    DeleteButtons(posX1, posY1);
+                    DeleteButtons(posX2, posY2);
+                    System.out.println("This is case 0");
+                } else if (contr.GreaterPow(contr.getBoard().getBoard()[posX1][posY1], contr.getBoard().getBoard()[posX2][posY2]) == 1) {
+                    if (contr.getTurn().getTurn().getName() == contr.getPlayer1().getName()) {
+                        System.out.println(contr.getTurn().getTurn().getName());
+                        contr.getPlayer1().getMycapturedpieces().getCapturedPieces().add(contr.getBoard().getBoard()[posX2][posY2]);
+                    } else if (contr.getTurn().getTurn().getName() == contr.getPlayer2().getName()) {
+                        System.out.println(contr.getTurn().getTurn().getName());
+                        contr.getPlayer2().getMycapturedpieces().getCapturedPieces().add(contr.getBoard().getBoard()[posX2][posY2]);
+                    }
+                    contr.getBoard().getBoard()[posX2][posY2] = et;
+                    PrintList1();
+                    PrintList2();
+                    DeleteButtons(posX2, posY2);
+                    System.out.println("This is case 1");
+                } else if (contr.GreaterPow(contr.getBoard().getBoard()[posX1][posY1], contr.getBoard().getBoard()[posX2][posY2]) == -1) {
+                    if (contr.getTurn().getTurn().getName() == contr.getPlayer1().getName()) {
+                        System.out.println(contr.getTurn().getTurn().getName());
+                        System.out.println(contr.getPlayer1().getName());
+                        contr.getPlayer2().getMycapturedpieces().getCapturedPieces().add(contr.getBoard().getBoard()[posX1][posY1]);
+                    } else if (contr.getTurn().getTurn().getName() == contr.getPlayer2().getName()) {
+                        System.out.println(contr.getTurn().getTurn().getName());
+                        contr.getPlayer1().getMycapturedpieces().getCapturedPieces().add(contr.getBoard().getBoard()[posX1][posY1]);
+                    }
+                    contr.getBoard().getBoard()[posX1][posY1] = et;
+                    DeleteButtons(posX1, posY1);
+                    PrintList1();
+                    PrintList2();
+                    System.out.println("This is case -1");
+                }
+            }
+        }
+    }
+
     public void PrintList1(){
+        System.out.println("This is players 1 list");
         for(int i=0; i<contr.getPlayer1().getMycapturedpieces().getCapturedPieces().size(); i++){
             System.out.println(contr.getPlayer1().getMycapturedpieces().getCapturedPieces().get(i).getname());
+        }
+    }
+
+    public void PrintList2(){
+        System.out.println("This is players 2 list");
+        for(int i=0; i<contr.getPlayer2().getMycapturedpieces().getCapturedPieces().size(); i++){
+            System.out.println(contr.getPlayer2().getMycapturedpieces().getCapturedPieces().get(i).getname());
         }
     }
 
