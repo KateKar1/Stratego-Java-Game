@@ -50,6 +50,10 @@ public class GraphicUI extends JFrame implements ActionListener {
     private String cardname;
     private int numofclicks=0;
     private EmptyTiles et = new EmptyTiles();
+    JPanel panel = new JPanel();
+    JLabel NIAR[][] = new JLabel[3][3];
+    ImageIcon newred;
+    ImageIcon newblue;
 //    private enum STATE{
 //        MENU,
 //        GAME
@@ -99,18 +103,23 @@ public class GraphicUI extends JFrame implements ActionListener {
     }
 
     private void CreateThirdPanel(){
-        JPanel panel = new JPanel();
-        JLabel NIAR[][] = new JLabel[3][3];
-        ImageIcon i2;
+        ImageIcon red = new ImageIcon("src/resources/redpieces/redHidden.png");
+        ImageIcon blue = new ImageIcon("src/resources/bluepieces/blueHidden.png");
+        newred=scaleImage(red,100,125);
+        newblue=scaleImage(blue,100,125);
         ThirdMPanel.setPreferredSize(new Dimension(400, 450));
         ThirdMPanel.setLayout(new GridLayout(3,3));
         for(int i=0; i<3; i++){
             for(int j=0; j<3; j++){
-                ImageIcon i1 = new ImageIcon("src/resources/bluepieces/blueHidden.png");
-                i2=scaleImage(i1,100,125);
                 NIAR[i][j] = new JLabel();
-                NIAR[i][j].setIcon(i2);
-                NIAR[i][j].setText("niar");
+                if(contr.getTurn().getTurn().getName()=="Red") {
+                    NIAR[i][j].setIcon(newred);
+                    NIAR[i][j].setText("niar");
+                }
+//                else if (contr.getTurn().getTurn().getName()=="Blue"){
+//                    NIAR[i][j].setIcon(newblue);
+//                    NIAR[i][j].setText("niar");
+//                }
                 ThirdMPanel.add(NIAR[i][j]);
             }
         }
@@ -260,9 +269,6 @@ public class GraphicUI extends JFrame implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         round.setText("Γύρος: "+contr.getround());
-        if(contr.getPlayer1().getNumofattacks()!=0){
-            PerSucAttacks.setText("Ποσοστό Επιτ. Επίθεσης: "+(contr.getPlayer1().getSuccessattacks()/contr.getPlayer1().getNumofattacks())*100);
-        }
         if (!buttonpressed) {
 //            buttonpressed = true;
             JButton button1 = (JButton) e.getSource();
@@ -357,10 +363,41 @@ public class GraphicUI extends JFrame implements ActionListener {
                 hideButtons();
                 contr.getTurn().changeTurn();
                 if(contr.getTurn().getTurn().getName().equals("Red")){
+                    int counter=0;
+                    ImageIcon newic;
                     PlayerTurn.setText("Player 1 turn");
+                    System.out.println("Num of attacks Player 1 "+contr.getPlayer1().getNumofattacks());
+                    System.out.println("Num of suc attacks Player 1 "+contr.getPlayer1().getSuccessattacks());
+                    for(int i=0; i<3; i++) {
+                        for (int j = 0; j < 3; j++) {
+//                            contr.getPlayer1().getMycapturedpieces().getCapturedPieces().get(counter).GetImage();
+                            if(contr.getPlayer1().getMycapturedpieces().getCapturedPieces().size()!=0 && counter<contr.getPlayer1().getMycapturedpieces().getCapturedPieces().size()) {
+                                newic=scaleImage(contr.getPlayer1().getMycapturedpieces().getCapturedPieces().get(counter).GetImage(),100,125);
+                                NIAR[i][j].setIcon(newic);
+                                NIAR[i][j].setText("niar");
+                                counter++;
+                            }
+                        }
+                    }
+                    counter=0;
+                    if(contr.getPlayer1().getNumofattacks()!=0){
+                        PerSucAttacks.setText("Ποσοστό Επιτ. Επίθεσης: "+(contr.getPlayer1().getSuccessattacks()*100)/contr.getPlayer1().getNumofattacks());
+                    }
                     contr.getPlayer1().Played();
-                }else{
+                }
+                else{
                     PlayerTurn.setText("Player 2 turn");
+                    System.out.println("Num of attacks Player 2 "+contr.getPlayer2().getNumofattacks());
+                    System.out.println("Num of suc attacks Player2 "+contr.getPlayer2().getSuccessattacks());
+                    for(int i=0; i<3; i++) {
+                        for (int j = 0; j < 3; j++) {
+                            NIAR[i][j].setIcon(newblue);
+                            NIAR[i][j].setText("niar");
+                        }
+                    }
+                    if(contr.getPlayer2().getNumofattacks()!=0){
+                        PerSucAttacks.setText("Ποσοστό Επιτ. Επίθεσης: "+(contr.getPlayer2().getSuccessattacks()*100)/contr.getPlayer2().getNumofattacks());
+                    }
                     contr.getPlayer2().Played();
                 }
                 buttonpressed = false;
@@ -405,36 +442,40 @@ public class GraphicUI extends JFrame implements ActionListener {
                     DeleteButtons(posX1, posY1);
                     DeleteButtons(posX2, posY2);
                     System.out.println("This is case 0");
-                } else if (contr.GreaterPow(contr.getBoard().getBoard()[posX1][posY1], contr.getBoard().getBoard()[posX2][posY2]) == 1) {
+                } else if (contr.GreaterPow(contr.getBoard().getBoard()[posX2][posY2], contr.getBoard().getBoard()[posX1][posY1]) == 1) {
+                    System.out.println("This is current Player: "+contr.getBoard().getBoard()[posX1][posY1].getPower());
+                    System.out.println("This is op Player: "+contr.getBoard().getBoard()[posX2][posY2].getPower());
                     if (contr.getTurn().getTurn().getName() == contr.getPlayer1().getName()) {
                         System.out.println(contr.getTurn().getTurn().getName());
-                        contr.getPlayer1().getMycapturedpieces().getCapturedPieces().add(contr.getBoard().getBoard()[posX2][posY2]);
+                        contr.getPlayer1().getMycapturedpieces().getCapturedPieces().add(contr.getBoard().getBoard()[posX1][posY1]);
                         contr.getPlayer1().IncreaseNumOfAttacks();
                         contr.getPlayer1().IncreaseNumOfSuccessfulAtt();
                     } else if (contr.getTurn().getTurn().getName() == contr.getPlayer2().getName()) {
                         System.out.println(contr.getTurn().getTurn().getName());
-                        contr.getPlayer2().getMycapturedpieces().getCapturedPieces().add(contr.getBoard().getBoard()[posX2][posY2]);
+                        contr.getPlayer2().getMycapturedpieces().getCapturedPieces().add(contr.getBoard().getBoard()[posX1][posY1]);
                         contr.getPlayer2().IncreaseNumOfAttacks();
                         contr.getPlayer2().IncreaseNumOfSuccessfulAtt();
                     }
-                    contr.getBoard().getBoard()[posX2][posY2] = et;
+                    contr.getBoard().getBoard()[posX1][posY1] = et;
                     PrintList1();
                     PrintList2();
-                    DeleteButtons(posX2, posY2);
+                    DeleteButtons(posX1, posY1);
                     System.out.println("This is case 1");
-                } else if (contr.GreaterPow(contr.getBoard().getBoard()[posX1][posY1], contr.getBoard().getBoard()[posX2][posY2]) == -1) {
+                } else if (contr.GreaterPow(contr.getBoard().getBoard()[posX2][posY2], contr.getBoard().getBoard()[posX1][posY1]) == -1) {
+                    System.out.println("This is current Player: "+contr.getBoard().getBoard()[posX2][posY2]);
+                    System.out.println("This is op Player: "+contr.getBoard().getBoard()[posX1][posY1]);
                     if (contr.getTurn().getTurn().getName() == contr.getPlayer1().getName()) {
                         System.out.println(contr.getTurn().getTurn().getName());
                         System.out.println(contr.getPlayer1().getName());
-                        contr.getPlayer2().getMycapturedpieces().getCapturedPieces().add(contr.getBoard().getBoard()[posX1][posY1]);
+                        contr.getPlayer2().getMycapturedpieces().getCapturedPieces().add(contr.getBoard().getBoard()[posX2][posY2]);
                         contr.getPlayer1().IncreaseNumOfAttacks();
                     } else if (contr.getTurn().getTurn().getName() == contr.getPlayer2().getName()) {
                         System.out.println(contr.getTurn().getTurn().getName());
-                        contr.getPlayer1().getMycapturedpieces().getCapturedPieces().add(contr.getBoard().getBoard()[posX1][posY1]);
+                        contr.getPlayer1().getMycapturedpieces().getCapturedPieces().add(contr.getBoard().getBoard()[posX2][posY2]);
                         contr.getPlayer2().IncreaseNumOfAttacks();
                     }
-                    contr.getBoard().getBoard()[posX1][posY1] = et;
-                    DeleteButtons(posX1, posY1);
+                    contr.getBoard().getBoard()[posX2][posY2] = et;
+                    DeleteButtons(posX2, posY2);
                     PrintList1();
                     PrintList2();
                     System.out.println("This is case -1");
@@ -456,5 +497,6 @@ public class GraphicUI extends JFrame implements ActionListener {
             System.out.println(contr.getPlayer2().getMycapturedpieces().getCapturedPieces().get(i).getname());
         }
     }
+
 
 }
