@@ -14,6 +14,8 @@ public class Turn {
 
     private Player PlayerID;
 
+    private int numofturns=1;
+
     /**
      * Constructor
      * <b>Postcondition:</b> A new turn is created.
@@ -57,5 +59,7 @@ public class Turn {
         return true;
     }
 
-
+    public int IncreaseNumofturns() {
+        return numofturns++;
+    }
 }

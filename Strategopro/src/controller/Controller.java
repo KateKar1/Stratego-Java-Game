@@ -17,7 +17,7 @@ import view.GraphicUI;
 
 public class Controller {
 
-    private int round;
+    private int round=1;
     private Player P1,P2;
     private Board GAMEBOARD;
     private Turn turn;
@@ -57,11 +57,10 @@ public class Controller {
     /**
      * <b>transformer</b>: It sets the number of the round<br />
      * <b>Postcondition</b>The number of the round has been set.
-     * @param round
      */
 
-    public void setround(int round){
-        this.round=round;
+    public int IncreaseRound(){
+        return round ++;
     }
 
     /**

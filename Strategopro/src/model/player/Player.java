@@ -83,6 +83,10 @@ public class Player {
         this.hasplayed=true;
     }
 
+    public void HasNotPlayed(){
+        this.hasplayed=false;
+    }
+
     /**
      * <b>transformer</b>: sets the player's name to newname.
      * <p><b>Postcondition:</b>  sets the player's name</p>
@@ -191,6 +195,10 @@ public class Player {
         numofattacks++;
     }
 
+    public int getNumofattacks(){
+        return numofattacks;
+    }
+
     /**
      * <b>transformer</b>: Increase the number of successful attacks <br />
      * <p><b>Postcondition:</b> successattacks has been increased</p>
@@ -198,6 +206,10 @@ public class Player {
 
     public void IncreaseNumOfSuccessfulAtt(){
         successattacks++;
+    }
+
+    public int getSuccessattacks(){
+        return successattacks;
     }
 
     /**

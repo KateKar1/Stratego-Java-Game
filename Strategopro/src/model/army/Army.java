@@ -4,6 +4,7 @@ import model.piece.*;
 import model.piece.Piece;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 /**
  * This class creates the Blue and the Red army and provides modification features.
@@ -123,6 +124,7 @@ public class Army {
         ArmyPieces.add(Tr4);
         ArmyPieces.add(Tr5);
         ArmyPieces.add(Tr6);
+        Collections.shuffle(ArmyPieces);
     }
 
     /**
