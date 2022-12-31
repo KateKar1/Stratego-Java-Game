@@ -1,6 +1,7 @@
 package view;
 
 import com.sun.deploy.security.WIExplorerMyKeyStore;
+import com.sun.xml.internal.bind.WhiteSpaceProcessor;
 import controller.Controller;
 import model.piece.EmptyTiles;
 import javax.swing.*;
@@ -39,7 +40,9 @@ public class GraphicUI extends JFrame implements ActionListener {
     private Checkbox c2 = new Checkbox();
     private JPanel SecondMPanel = new JPanel();
     private JLabel PlayerTurn = new JLabel();
-    private JLabel PlayerTurn2 = new JLabel("Player 2 turn");
+    private JLabel t3 = new JLabel("Ποσοστό Επιτ. Επίθεσης:");
+    private JLabel t4 = new JLabel("Διασὠσεις:");
+    private JLabel t5 = new JLabel("Γύρος:");
     private JPanel ThirdMPanel = new JPanel();
     private boolean PieceSelected, buttonpressed = false;
     private JButton SelectedButton;
@@ -78,20 +81,38 @@ public class GraphicUI extends JFrame implements ActionListener {
         SecondMPanel.setPreferredSize(new Dimension(400, 200));
         SecondMPanel.setBackground(Color.white);
         if(contr.getTurn().getTurn().getName()=="Red") {
-            PlayerTurn.setText("Player 1");
-            PlayerTurn.setFont(new Font("Arial", Font.PLAIN, 30));
-        }
-        else{
-            PlayerTurn.setText("BLUE");
+            PlayerTurn.setText("Player 1 turn");
             PlayerTurn.setFont(new Font("Arial", Font.PLAIN, 30));
         }
         SecondMPanel.add(PlayerTurn);
+        t3.setPreferredSize(new Dimension(350, 50));
+        t3.setFont(new Font("Arial", Font.PLAIN, 20));
+        SecondMPanel.add(t3);
+        t4.setPreferredSize(new Dimension(350, 52));
+        t4.setFont(new Font("Arial", Font.PLAIN, 20));
+        SecondMPanel.add(t4);
+        t5.setPreferredSize(new Dimension(350, 54));
+        t5.setFont(new Font("Arial", Font.PLAIN, 20));
+        SecondMPanel.add(t5);
         MENU.add(SecondMPanel);
     }
 
     private void CreateThirdPanel(){
-        ThirdMPanel.setPreferredSize(new Dimension(400, 400));
-
+        JLabel NIAR[][] = new JLabel[3][3];
+        ImageIcon i2;
+        ThirdMPanel.setPreferredSize(new Dimension(400, 550));
+        ThirdMPanel.setLayout(new GridLayout(3,3));
+        for(int i=0; i<3; i++){
+            for(int j=0; j<3; j++){
+                ImageIcon i1 = new ImageIcon("src/resources/bluepieces/blueHidden.png");
+                i2=scaleImage(i1,100,125);
+                NIAR[i][j] = new JLabel();
+                NIAR[i][j].setIcon(i2);
+                NIAR[i][j].setText("niar");
+                ThirdMPanel.add(NIAR[i][j]);
+            }
+        }
+        ThirdMPanel.setBackground(Color.WHITE);
         MENU.add(ThirdMPanel);
     }
 
@@ -324,9 +345,9 @@ public class GraphicUI extends JFrame implements ActionListener {
                 hideButtons();
                 contr.getTurn().changeTurn();
                 if(contr.getTurn().getTurn().getName().equals("Red")){
-                    PlayerTurn.setText("Player 1");
+                    PlayerTurn.setText("Player 1 turn");
                 }else{
-                    PlayerTurn.setText("Player 2");
+                    PlayerTurn.setText("Player 2 turn");
                 }
                 buttonpressed = false;
             }
