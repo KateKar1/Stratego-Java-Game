@@ -78,7 +78,7 @@ public class GraphicUI extends JFrame implements ActionListener {
         SecondMPanel.setPreferredSize(new Dimension(400, 200));
         SecondMPanel.setBackground(Color.white);
         if(contr.getTurn().getTurn().getName()=="Red") {
-            PlayerTurn.setText("RED");
+            PlayerTurn.setText("Player 1");
             PlayerTurn.setFont(new Font("Arial", Font.PLAIN, 30));
         }
         else{
@@ -323,6 +323,11 @@ public class GraphicUI extends JFrame implements ActionListener {
                 }
                 hideButtons();
                 contr.getTurn().changeTurn();
+                if(contr.getTurn().getTurn().getName().equals("Red")){
+                    PlayerTurn.setText("Player 1");
+                }else{
+                    PlayerTurn.setText("Player 2");
+                }
                 buttonpressed = false;
             }
             System.out.println();
