@@ -3,6 +3,8 @@ package model.player;
 import model.army.Army;
 import model.capturedpieces.CapturedPieces;
 
+import java.util.ArrayList;
+
 /**
  * This class creates a new player
  */
@@ -43,6 +45,7 @@ public class Player {
      * The total number of captures.
      */
     private int numofcaptures;
+
 
     /**
      * Constructor
@@ -237,4 +240,5 @@ public class Player {
     public Player getOpponent() {
         return opponent;
     }
+
 }

@@ -10,6 +10,7 @@ import java.util.ArrayList;
  */
 
 public class CapturedPieces {
+    private int[] numofcaptpieces = new int[9];
 
     /**
      * An array list which stores all the captured pieces.
@@ -44,5 +45,30 @@ public class CapturedPieces {
 
     public ArrayList<Piece> getCapturedPieces() {
         return CapturedPieces;
+    }
+
+    public void insert(Piece p){
+        boolean flag=false;
+        int pos=0;
+        if(CapturedPieces.size()<9){
+            for(int i=0;i<CapturedPieces.size();i++){
+                if(CapturedPieces.get(i).getname()==p.getname()){
+                    pos=i;
+                    flag=true;
+                }
+            }
+            if(flag){
+                numofcaptpieces[pos]++;
+            }
+            else {
+                CapturedPieces.add(p);
+                numofcaptpieces[CapturedPieces.size()-1]=1;
+            }
+        }
+
+    }
+
+    public int[] getNumofcaptpieces() {
+        return numofcaptpieces;
     }
 }
