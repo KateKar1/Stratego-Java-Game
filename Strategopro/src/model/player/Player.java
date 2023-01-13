@@ -3,13 +3,15 @@ package model.player;
 import model.army.Army;
 import model.capturedpieces.CapturedPieces;
 
-import java.util.ArrayList;
-
 /**
  * This class creates a new player
  */
 
 public class Player {
+
+    /**
+     * The player's opponent.
+     */
 
     private Player opponent;
 
@@ -45,7 +47,10 @@ public class Player {
      * The total number of captures.
      */
     private int numofcaptures;
-
+    /**
+     * Is true if the player has captured the flag and false if he has not.
+     */
+    private boolean hasCapturedFlag;
 
     /**
      * Constructor
@@ -65,6 +70,7 @@ public class Player {
         successattacks=0;
         numofrescues=0;
         numofcaptures=0;
+        hasCapturedFlag = false;
     }
 
     /**
@@ -85,6 +91,11 @@ public class Player {
     public void Played(){
         this.hasplayed=true;
     }
+
+    /**
+     * <b>transformer</b>: Changes the value of has played to false  <br />
+     * <p><b>Postcondition:</b> the value of has played has been changed to false </p>
+     */
 
     public void HasNotPlayed(){
         this.hasplayed=false;
@@ -140,16 +151,6 @@ public class Player {
     }
 
     /**
-     * <b>observer</b>: Indicates if the player has lost all his pieces <br />
-     * <p><b>Postcondition:</b> the player has lost/p>
-     * @return true if the player has lost, false otherwise.
-     */
-
-    public boolean HasLost(){
-        return true;
-    }
-
-    /**
      * <b>accessor</b>: Return the captured pieces <br />
      * <p><b>Postcondition:</b> the captured pieces have been returned</p>
      * @return mycapturedpieces
@@ -160,36 +161,6 @@ public class Player {
     }
 
     /**
-     * <b>accessor</b>: Return the attack success rate <br />
-     * <p><b>Postcondition:</b> the attack success rate has been returned</p>
-     * @return the attack success rate.
-     */
-
-    public int GetAttackSuccessRate(){
-        return successattacks/numofattacks;
-    }
-
-    /**
-     * <b>accessor</b>: Return the number of rescues <br />
-     * <p><b>Postcondition:</b> the number of rescues has been returned</p>
-     * @return the number of rescues.
-     */
-
-    public int GetRescues(){
-        return numofrescues;
-    }
-
-    /**
-     * <b>accessor</b>: Return the number of captures <br />
-     * <p><b>Postcondition:</b> the number of captures has been returned</p>
-     * @return the number of captures.
-     */
-
-    public int GetCaptures(){
-        return numofcaptures;
-    }
-
-    /**
      * <b>transformer</b>: Increase the number of attacks <br />
      * <p><b>Postcondition:</b> numofattacks has been increased</p>
      */
@@ -197,6 +168,12 @@ public class Player {
     public void IncreaseNumOfAttacks(){
         numofattacks++;
     }
+
+    /**
+     * <b>accessor</b>: Get the number of attacks <br />
+     * <p><b>Postcondition:</b> numofattacks has been returned</p>
+     * @return numofattacks
+     */
 
     public int getNumofattacks(){
         return numofattacks;
@@ -210,6 +187,12 @@ public class Player {
     public void IncreaseNumOfSuccessfulAtt(){
         successattacks++;
     }
+
+    /**
+     * <b>accessor</b>: Returns the number of successful attacks <br />
+     * <p><b>Postcondition:</b> successattacks has been returned</p>
+     * @return successattacks
+     */
 
     public int getSuccessattacks(){
         return successattacks;
@@ -225,20 +208,49 @@ public class Player {
     }
 
     /**
-     * <b>transformer</b>: Increase the number of rescues <br />
-     * <p><b>Postcondition:</b> numofrescues has been increased</p>
+     * <b>accessor</b>: Returns the number of captures <br />
+     * <p><b>Postcondition:</b> numofcaptures has been returned</p>
+     * @return numofcaptures
      */
 
-    public void IncreaseNumOfRescues(){
-        numofrescues++;
+    public int getCaptures(){
+        return numofcaptures;
     }
+
+    /**
+     * <b>transformer</b>: Sets the player's opponent <br />
+     * <p><b>Postcondition:</b> the player's opponent has been set</p>
+     */
 
     public void setOpponent(Player op){
         opponent=op;
     }
 
+    /**
+     * <b>accessor</b>: Returns the player's opponent <br />
+     * <p><b>Postcondition:</b> opponent has been returned</p>
+     * @return opponent
+     */
+
     public Player getOpponent() {
         return opponent;
     }
 
+    /**
+     * <b>transformer</b>: Changes the value of hasCapturedFlag to true <br />
+     * <p><b>Postcondition:</b> the value of hasCapturedFlag has been changed</p>
+     */
+
+    public void setHasCapturedFlag() {
+        this.hasCapturedFlag = true;
+    }
+
+    /**
+     * <b>accessor</b>: Returns hasCapturedFlag <br />
+     * <p><b>Postcondition:</b> the value of hasCapturedFlag has been returned</p>
+     */
+
+    public boolean getHasCapturedFlag() {
+        return hasCapturedFlag;
+    }
 }

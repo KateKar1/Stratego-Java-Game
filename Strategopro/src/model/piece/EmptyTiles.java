@@ -1,41 +1,18 @@
 package model.piece;
 
+/**
+ * This class represents the tiles that are empty on the game board.
+ */
 public class EmptyTiles extends Piece{
-    private int Posx,Posy;
+
+    /**
+     * The name of the tiles.
+     */
     private static final String name = "EmptyTiles";
-    private boolean forbittentiles = false;
-
     /**
-     *<b>accessor</b>:Returns the x coordinate of each piece <br />
-     *<p><b>Postcondition:</b> returns the x </p>
-     * @return posX
+     * True if a tile is forbitten false otherwise.
      */
-
-    public int getx() {
-        return posX;
-    }
-
-    /**
-     *<b>accessor</b>:Returns the y coordinate of each piece <br />
-     *<p><b>Postcondition:</b> returns the y </p>
-     * @return posY
-     */
-
-    public int gety() {
-        return posY;
-    }
-
-    /**
-     *<b>transformer</b>:Sets the position of each piece <br />
-     *<p><b>Postcondition:</b> The position has been set </p>
-     * @param x (x coordinate)
-     * @param y (y coordinate)
-     */
-
-    public void setPosition(int x, int y){
-        posX=x;
-        posY=y;
-    }
+    private boolean forbittentiles;
 
     /**
      *<b>accessor</b>:Returns the name of each piece <br />
@@ -46,6 +23,14 @@ public class EmptyTiles extends Piece{
     public String getname(){
         return name;
     }
+
+    /**
+     * Indicates if a location is forbitten or not.
+     * <b>Observer</b>
+     * @param i x coordinate
+     * @param j y coordinate
+     * @return forbittentiles
+     */
 
     public boolean ForbittenTiles(int i,int j){
         if ((i == 3 && j == 2) || (i == 3 && j == 3) || (i == 3 && j == 6) || (i == 3 && j == 7) || (i == 4 && j == 2) || (i == 4 && j == 3) || (i == 4 && j == 6) || (i == 4 && j == 7)) {

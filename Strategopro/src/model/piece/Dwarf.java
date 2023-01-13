@@ -18,17 +18,6 @@ public class Dwarf extends SpecialMovablePiece{
         name="Dwarf";
     }
 
-    /**
-     * <b>transformer</b>:Destroys a trap <br />
-     * <b>Precondition</b>If number of traps in not zero.
-     * <b>Postcondition</b>The trap has been destroyed.
-     */
-
-    @Override
-    public void SpecialPower() {
-
-    }
-
     @Override
     public void SetImage(String color) {
         if(color == "Red"){

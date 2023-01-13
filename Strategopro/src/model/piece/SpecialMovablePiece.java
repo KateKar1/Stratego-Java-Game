@@ -16,10 +16,4 @@ public abstract class SpecialMovablePiece extends MovablePiece {
         super(power);
     }
 
-    /**
-     *<b>transformer</b>:The special abilities of each piece <br />
-     */
-
-    public void SpecialPower(){}
-
 }

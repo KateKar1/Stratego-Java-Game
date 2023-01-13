@@ -1,34 +1,41 @@
 package model.board;
 
-/**
- * This class creates the Board.
- */
-
-import model.army.Army;
 import model.piece.EmptyTiles;
-import model.piece.MovablePiece;
 import model.piece.Piece;
 import model.player.Player;
 
-import java.awt.*;
-
+/**
+ * This class creates the Board.
+ **/
 public class Board {
 
     /**
-     * Constructor
-     * <b>Postcondition</b> A Board Object has been created with Red and Blue Army  .
+     * A Piece variable that represents the Board of the game.
      */
+
     Piece B[][];
+
+    /**
+     * An array which represents each piece's possible moves.
+     */
     protected int PosMoves[][]=new int[4][2];
+
+    /**
+     * Constructor
+     * <b>Postcondition</b> A Board Object has been created with Red and Blue Army .
+     * @param p1 player 1
+     * @param p2 player 2
+     */
+
     public Board(Player p1,Player p2){
         B = new Piece[8][10];
-//        for(int i=0;i<3;i++) {
-//            for (int j = 0; j < 10; j++) {
-//                B[i][j] = new Piece();
-//            }
-//        }
         setBoard(p1,p2);
     }
+
+    /**
+     *<b>transformer</b>: Sets the game Board <br />
+     * <p><b>Postcondition:</b> The board has been set</p>
+     */
 
     public void setBoard(Player p1,Player p2){
         int counter=0;
@@ -37,7 +44,6 @@ public class Board {
                 B[i][j] = p2.getArmy().getPArmy().get(counter);
                 B[i][j].setColour("Blue");
                 B[i][j].setHiddenimage("Blue");
-                //System.out.println("Piece:"+B[i][j].getname());
                 counter++;
             }
         }
@@ -60,20 +66,32 @@ public class Board {
         }
     }
 
+    /**
+     *<b>accessor</b>: Returns the board <br />
+     * <p><b>Postcondition:</b> The board has been returned</p>
+     * @return B Board
+     */
+
     public Piece[][] getBoard(){
         return B;
     }
+
+    /**
+     * Switches pieces positions on the board.
+     * @param i piece 1 coordinate x
+     * @param j piece 1 coordinate y
+     * @param x piece 2 coordinate x
+     * @param y piece 2 coordinate y
+     */
     public void switchBoard(int i,int j,int x,int y){
-        System.out.println("Piece 1:" + B[i][j].getname() + "Piece 2:" + B[x][y].getname());
         Piece temp = B[i][j];
         B[i][j] = B[x][y];
         B[x][y] = temp;
-        System.out.println("Piece 1:" + B[i][j].getname() + "Piece 2:" + B[x][y].getname());
     }
+
     /**
-     * <b>observer</b>:Observes if an array on the board is forbitten or not <br />
-     * <b>Postcondition</b> it returns true if the area is forbitten and false if it's not .
-     * @return true
+     *<b>transformer</b>: Sets the array with the possible moves <br />
+     * <p><b>Postcondition:</b> Sets the array with the possible moves</p>
      */
 
     private void setPosMoves(int x,int y){
@@ -87,10 +105,22 @@ public class Board {
         PosMoves[3][1]=y-1;
     }
 
+    /**
+     *<b>accessor</b>: Returns the array with the possible moves <br />
+     * <p><b>Postcondition:</b> Returns the array with the possible moves</p>
+     * @return PosMoves
+     */
+
     private int[][] getPosMoves(){
         return PosMoves;
     }
 
+    /**
+     * It checks if an area of the board is out of bounds.
+     * @param x
+     * @param y
+     * @return the location of the area that is out of bounds.
+     */
 
     public String OutOfBounds(int x,int y){
         for(int i=1; i<9; i++){
@@ -210,6 +240,15 @@ public class Board {
         return null;
     }
 
+    /**
+     * Checks if a move is possible or not
+     * @param x
+     * @param y
+     * @param x2
+     * @param y2
+     * @return true if a move is possible and false if it's not
+     */
+
     public boolean IsPossibleMove(int x, int y, int x2, int y2){
         if(OutOfBounds(x,y)=="UP" || OutOfBounds(x,y)=="DOWN" || OutOfBounds(x,y)=="LEFT" || OutOfBounds(x,y)=="RIGHT"){
             if(PossibleMoves(x,y)[0][0] == x2 && PossibleMoves(x,y)[0][1] == y2){
@@ -238,12 +277,5 @@ public class Board {
         }
         return false;
     }
-
-
-
-//    public String getColor(){
-//        return
-//
-//    }
 
 }

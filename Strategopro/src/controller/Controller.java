@@ -17,12 +17,22 @@ import view.GraphicUI;
 
 public class Controller {
 
+    /**
+     * The current round.
+     */
     private int round=1;
+    /**
+     * The two players.
+     */
     private Player P1,P2;
+    /**
+     * The gameboard
+     */
     private Board GAMEBOARD;
+    /**
+     * The current turn
+     */
     private Turn turn;
-
-    private GraphicUI g;
 
     /**
      * Constructor
@@ -41,22 +51,8 @@ public class Controller {
     }
 
     /**
-     * Constructor
-     * <p><b>Postcondition:</b> Creates a new Controller Object with mode Decreased Army</p>
-     */
-
-//    public Controller(int mode){
-//
-//        P1=new Player("p1");
-//        P2=new Player("p2");
-//        GAMEBOARD=new Board(P1,P2);
-//        turn=new Turn(P1);
-//        setround(1);
-//    }
-
-    /**
-     * <b>transformer</b>: It sets the number of the round<br />
-     * <b>Postcondition</b>The number of the round has been set.
+     * <b>transformer</b>: It increases the number of the round<br />
+     * <b>Postcondition</b>The number of the round has been increased.
      */
 
     public int IncreaseRound(){
@@ -73,36 +69,8 @@ public class Controller {
     }
 
     /**
-     * <b>accessor</b>:It changes the turn <br />
-     * @param PlayerID
-     * @return the current PlayerID
-     */
-
-    public Player ChangeTurn(Player PlayerID){
-
-        return PlayerID;
-    }
-
-    /**
-     * <b>transformer</b>:It ends the game <br />
-     * <p><b>Postcondition:</b> the game has ended
-     */
-
-    public void EndGame(){
-
-    }
-
-    /**
-     * <b>transformer</b>:It begins the game <br />
-     * <p><b>Postcondition:</b> the game has begun
-     */
-    public void StartGame(){
-
-    }
-
-    /**
      * <b>accessor</b>: Returns player 1 <br />
-     * <p><b>Postcondition:</b> the player has been returned
+     * <p><b>Postcondition:</b> the player 1 has been returned
      * @return player 1
      */
 
@@ -112,7 +80,7 @@ public class Controller {
 
     /**
      * <b>accessor</b>: Returns player 2 <br />
-     * <p><b>Postcondition:</b> the player has been returned
+     * <p><b>Postcondition:</b> the player 2 has been returned
      * @return player 2
      */
 

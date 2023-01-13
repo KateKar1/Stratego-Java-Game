@@ -9,17 +9,4 @@ public class UnmovablePiece extends Piece {
     public UnmovablePiece(){
     }
 
-    public int getx() {
-        return posX;
-    }
-
-    public int gety() {
-        return posY;
-    }
-
-    public void setPosition(int x, int y) {
-        this.posX=x;
-        this.posY=y;
-    }
-
 }

@@ -13,12 +13,6 @@ public class MovablePiece extends Piece{
     protected int power;
 
     /**
-     * HasBeenRevived is true if a piece has been revived or false otherwise.
-     */
-
-    private boolean HasBeenRevived;
-
-    /**
      * Constructor
      * <b>Postcondition</b>Creates a new MovablePiece with 'power' power and an array Possible Moves.
      * @param power
@@ -37,18 +31,5 @@ public class MovablePiece extends Piece{
     public int getPower() {
         return power;
     }
-
-    /**
-     * <b>observer</b>:Returns true if a piece has been revived, also it changes the value of hasbeenrevived
-     * to true. <br />
-     * <b>Postcondition:</b> returns true if a piece has been revived, false otherwise.
-     * @return true
-     */
-
-    public boolean HasBeenRevived (){
-        return true;
-    }
-
-
 
 }

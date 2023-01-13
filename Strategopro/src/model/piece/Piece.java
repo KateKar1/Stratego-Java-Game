@@ -8,6 +8,9 @@ import javax.swing.*;
 
 public abstract class Piece {
 
+    /**
+     * private field power represents the power of each piece in the game.
+     */
     private int power;
 
     /**
@@ -16,12 +19,10 @@ public abstract class Piece {
 
     protected ImageIcon image;
 
-    protected ImageIcon Hiddenimage;
-
     /**
-     * protected fields posX and posY represent the coordinates x and y of each piece in the game.
+     * protected field Hiddenimage represents the hidden image of each piece in the game.
      */
-    protected int posX,posY;
+    protected ImageIcon Hiddenimage;
 
     /**
      * private field colour represents the colour of each piece in the game.
@@ -36,38 +37,6 @@ public abstract class Piece {
     protected String name;
 
     /**
-     *<b>accessor</b>:Returns the x coordinate of each piece <br />
-     *<p><b>Postcondition:</b> returns the x </p>
-     * @return posX
-     */
-
-    public int getx() {
-        return posX;
-    }
-
-    /**
-     *<b>accessor</b>:Returns the y coordinate of each piece <br />
-     *<p><b>Postcondition:</b> returns the y </p>
-     * @return posY
-     */
-
-    public int gety() {
-        return posY;
-    }
-
-    /**
-     *<b>transformer</b>:Sets the position of each piece <br />
-     *<p><b>Postcondition:</b> The position has been set </p>
-     * @param x (x coordinate)
-     * @param y (y coordinate)
-     */
-
-    public void setPosition(int x, int y){
-        posX=x;
-        posY=y;
-    }
-
-    /**
      *<b>accessor</b>:Returns the name of each piece <br />
      *<p><b>Postcondition:</b> returns the name </p>
      * @return name
@@ -77,13 +46,29 @@ public abstract class Piece {
         return name;
     }
 
+    /**
+     *<b>transformer</b>:Sets the image of each piece <br />
+     *<p><b>Postcondition:</b> the image has been set </p>
+     */
+
     public void SetImage(String color){
         this.colour=color;
     }
 
+    /**
+     *<b>accessor</b>:Returns the image of each piece <br />
+     *<p><b>Postcondition:</b> returns the image </p>
+     * @return image
+     */
+
     public ImageIcon GetImage(){
         return image;
     }
+
+    /**
+     *<b>transformer</b>:Sets the hidden image of each piece <br />
+     *<p><b>Postcondition:</b> the hidden image has been set </p>
+     */
 
     public void setHiddenimage(String color) {
         if (color == "Blue") {
@@ -93,21 +78,43 @@ public abstract class Piece {
         }
     }
 
+    /**
+     *<b>accessor</b>:Returns the hidden image of each piece <br />
+     *<p><b>Postcondition:</b> the hidden image has been returned </p>
+     * @return Hiddenimage
+     */
+
     public ImageIcon getHiddenimage() {
         return Hiddenimage;
     }
+
+    /**
+     *<b>accessor</b>:Returns the power of each piece <br />
+     *<p><b>Postcondition:</b> the power of each piece has been returned </p>
+     * @return power
+     */
 
     public int getPower(){
         return power;
     }
 
+    /**
+     *<b>transformer</b>:Sets the colour of each piece <br />
+     *<p><b>Postcondition:</b> the colour has been set </p>
+     */
+
     public void setColour(String c){
         colour=c;
     }
 
+    /**
+     *<b>accessor</b>:Returns the colour of each piece <br />
+     *<p><b>Postcondition:</b> the colour of each piece has been returned </p>
+     * @return colour
+     */
+
     public String getColour(){
         return colour;
     }
-
 
 }

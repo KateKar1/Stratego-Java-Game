@@ -14,8 +14,6 @@ public class Turn {
 
     private Player PlayerID;
 
-    private int numofturns=1;
-
     /**
      * Constructor
      * <b>Postcondition:</b> A new turn is created.
@@ -24,42 +22,24 @@ public class Turn {
     public Turn(Player player){
         PlayerID = player;
     }
+
+    /**
+     *<b>transformer</b>: Sets the PlayerID of the4 player which is playing <br />
+     * <p><b>Postcondition:</b> The turn has been changed</p>
+     */
+
     public void changeTurn(){
         this.PlayerID=PlayerID.getOpponent();
     }
+
+    /**
+     *<b>accessor</b>: Returns the PlayerID <br />
+     * <p><b>Postcondition:</b> The player's turn which is playing has been returned</p>
+     * @return PlayerID
+     */
 
     public Player getTurn(){
         return PlayerID;
     }
 
-    /**
-     * <b>observer</b>:It observes if a player has moved a piece <br />
-     * @return true if he has moved a piece and false if he has not.
-     */
-
-    private boolean MovePiece(){
-        return true;
-    }
-
-    /**
-     * <b>observer</b>:It observes if a player has made an attack <br />
-     * @return true if he has attacked the opponent and false if he has not.
-     */
-
-    private boolean AttackOp(){
-        return true;
-    }
-
-    /**
-     * <b>observer</b>:It observes if a player has attacked or moved <br />
-     * @return true
-     */
-
-    public boolean MoveOrAttack(){
-        return true;
-    }
-
-    public int IncreaseNumofturns() {
-        return numofturns++;
-    }
 }

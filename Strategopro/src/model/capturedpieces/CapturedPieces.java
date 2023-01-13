@@ -10,6 +10,10 @@ import java.util.ArrayList;
  */
 
 public class CapturedPieces {
+
+    /**
+     * An array which stores the number of captured pieces.
+     */
     private int[] numofcaptpieces = new int[9];
 
     /**
@@ -18,34 +22,30 @@ public class CapturedPieces {
 
     private ArrayList<Piece> CapturedPieces;
 
+    /**
+     * Constructor
+     */
+
     public CapturedPieces(){
         CapturedPieces=new ArrayList<>();
     }
 
     /**
-     * <b>accessor</b>:Returns the defeated pieces <br />
-     * <p><b>Postcondition:</b> The defeated pieces have been returned </p>
-     * @param x coordinate
-     * @param y coordinate
-     * @return a piece that has been previously defeated.
+     *<b>accessor</b>: Returns the array list CapturedPieces <br />
+     * <p><b>Postcondition:</b> Returns CapturedPieces</p>
+     * @return CapturedPieces
      */
-
-    public void ReturnPiece (int x, int y){
-    }
-
-    /**
-     * <b>transformer</b>:Adds pieces to Captured Pieces <br />
-     * <p><b>Postcondition:</b> The pieces have been added </p>
-     * @param piece
-     */
-
-    public void KillPiece (MovablePiece piece){
-        CapturedPieces.add(piece);
-    }
 
     public ArrayList<Piece> getCapturedPieces() {
         return CapturedPieces;
     }
+
+    /**
+     * This method takes a piece variable p. It searches for the p through the Captured Pieces array list.
+     * If it finds p in the captured pieces it increases the numofcaptpieces for this piece,
+     * else it adds p to the captured pieces array list.
+     * @param p
+     */
 
     public void insert(Piece p){
         boolean flag=false;
@@ -67,6 +67,12 @@ public class CapturedPieces {
         }
 
     }
+
+    /**
+     *<b>accessor</b>: Returns the number of captured pieces <br />
+     * <p><b>Postcondition:</b> Returns the number of captured pieces</p>
+     * @return numofcaptpieces
+     */
 
     public int[] getNumofcaptpieces() {
         return numofcaptpieces;

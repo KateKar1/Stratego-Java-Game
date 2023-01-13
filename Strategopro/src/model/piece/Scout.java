@@ -24,11 +24,6 @@ public class Scout extends SpecialMovablePiece{
      */
 
     @Override
-    public void SpecialPower() {
-
-    }
-
-    @Override
     public void SetImage(String color) {
         if(color == "Red"){
             image = new ImageIcon("src/resources/redpieces/scoutR.png");

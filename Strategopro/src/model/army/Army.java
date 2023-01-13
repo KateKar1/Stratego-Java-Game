@@ -176,6 +176,11 @@ public class Army {
         return DecreasedArmyPieces;
     }
 
+    /**
+     *<b>transformer</b>: Sets the images and the hidden images of the army <br />
+     * <p><b>Postcondition:</b> They have been set</p>
+     */
+
     public void setIcons(){
         for (int i = 0;i < ArmyPieces.size();i++){
             ArmyPieces.get(i).SetImage(name);
